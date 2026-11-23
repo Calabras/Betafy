@@ -1,6 +1,7 @@
 package com.betafy.feature.profile.domain
 
 import com.betafy.feature.profile.domain.model.WriterProfile
+import com.betafy.feature.profile.domain.repository.ProfileRepository
 
 class GetWriterProfileUseCase(
     private val repository: ProfileRepository

@@ -44,4 +44,5 @@ dependencies {
 
 
     implementation(project(":core:ui-kit"))
+    implementation(project(":feature:profile:presentation"))
 }

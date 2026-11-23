@@ -2,22 +2,24 @@ package com.betafy.betafyapp
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.compose.runtime.getValue
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.betafy.feature.auth.presentation.LoginScreen
 import com.betafy.feature.auth.presentation.RegisterScreen
 import com.betafy.feature.auth.presentation.SessionViewModel
 import com.betafy.feature.profile.presentation.ProfileCabinetViewModel
-import com.betafy.feature.profile.presentation.ProfileEditScreen
 import com.betafy.feature.profile.presentation.ProfileKind
 import com.betafy.feature.profile.presentation.ProfileRoutes
+import com.betafy.feature.profile.presentation.profileEdit.ProfileEditRoute
 import com.betafy.feature.splash.presentation.SplashScreen
 import com.betafy.presentation.navigation.screen.NavigationScreen
 import kotlinx.coroutines.delay
-import androidx.compose.runtime.getValue
 
 private const val SPLASH = "splash"
 private const val LOGIN = "login"
@@ -150,35 +152,40 @@ fun AppNavigation() {
                 },
                 onCreateReader = {
                     entry.savedStateHandle[PROFILE_NOTICE_KEY] = ""
-                    navController.navigate(ProfileRoutes.READER)
+                    navController.navigate(ProfileRoutes.create(ProfileKind.READER))
                 },
                 onCreateWriter = {
                     entry.savedStateHandle[PROFILE_NOTICE_KEY] = ""
-                    navController.navigate(ProfileRoutes.WRITER)
+                    navController.navigate(ProfileRoutes.create(ProfileKind.WRITER))
+                },
+                onOpenReaderSettings = {
+                    entry.savedStateHandle[PROFILE_NOTICE_KEY] = ""
+                    navController.navigate(ProfileRoutes.edit(ProfileKind.READER))
+                },
+                onOpenWriterSettings = {
+                    entry.savedStateHandle[PROFILE_NOTICE_KEY] = ""
+                    navController.navigate(ProfileRoutes.edit(ProfileKind.WRITER))
                 }
             )
         }
 
-        composable(ProfileRoutes.READER) {
-            ProfileEditScreen(
-                kind = ProfileKind.READER,
-                userId = session.currentUserId(),
-                onBack = { navController.popBackStack() },
-                onSaved = { message ->
-                    navController.previousBackStackEntry
-                        ?.savedStateHandle
-                        ?.set(PROFILE_NOTICE_KEY, message)
-                    navController.popBackStack()
+        // ====================================================
+        // СОЗДАНИЕ / РЕДАКТИРОВАНИЕ ПРОФИЛЯ (ридер и писатель)
+        // ====================================================
+
+        composable(
+            route = ProfileRoutes.PATTERN,
+            arguments = listOf(
+                navArgument(ProfileRoutes.ARG_KIND) { type = NavType.StringType },
+                navArgument(ProfileRoutes.ARG_EDIT) {
+                    type = NavType.BoolType
+                    defaultValue = false
                 }
             )
-        }
-
-        composable(ProfileRoutes.WRITER) {
-            ProfileEditScreen(
-                kind = ProfileKind.WRITER,
-                userId = session.currentUserId(),
+        ) {
+            ProfileEditRoute(
                 onBack = { navController.popBackStack() },
-                onSaved = { message ->
+                onDone = { message ->
                     navController.previousBackStackEntry
                         ?.savedStateHandle
                         ?.set(PROFILE_NOTICE_KEY, message)

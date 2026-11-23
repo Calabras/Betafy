@@ -2,6 +2,7 @@ package com.betafy.feature.profile.domain
 
 import com.betafy.feature.profile.domain.model.ProfileChoices
 import com.betafy.feature.profile.domain.model.ReaderProfile
+import com.betafy.feature.profile.domain.repository.ProfileRepository
 
 class SaveReaderProfileUseCase(
     private val repository: ProfileRepository
