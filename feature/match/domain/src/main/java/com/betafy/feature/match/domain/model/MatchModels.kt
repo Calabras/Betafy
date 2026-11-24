@@ -36,12 +36,24 @@ data class StoredMatch(
     val status: String
 )
 
+data class PersonName(
+    val username: String = "",
+    val firstName: String = "",
+    val lastName: String = ""
+)
+
+data class MatchTrait(
+    val label: String,
+    val shared: Boolean
+)
+
 data class MatchCatalog(
     val readers: List<ReaderCard>,
     val works: List<WorkCard>,
     val requests: List<RequestCard>,
     val matches: List<StoredMatch>,
     val names: Map<String, String>,
+    val people: Map<String, PersonName> = emptyMap(),
     val genreNames: Map<String, String>,
     val feedbackNames: Map<String, String>
 )
@@ -53,7 +65,12 @@ data class MatchLine(
     val counterpart: String,
     val score: Int,
     val caption: String,
-    val writerSide: Boolean
+    val writerSide: Boolean,
+    val username: String = "",
+    val firstName: String = "",
+    val lastName: String = "",
+    val wordCount: Int = 0,
+    val traits: List<MatchTrait> = emptyList()
 ) {
     val key: String = "$requestId|$readerId"
 }

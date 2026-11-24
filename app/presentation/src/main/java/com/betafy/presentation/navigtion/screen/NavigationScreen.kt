@@ -49,6 +49,7 @@ fun NavigationScreen(
     readerCreateEnabled: Boolean = true,
     writerCreateEnabled: Boolean = true,
     bell: (@Composable (NavigationBottomModel) -> Unit)? = null,
+    matchContent: @Composable () -> Unit = { PlaceholderScreen("Мэтч") },
     navController: NavHostController = rememberNavController()
 ) {
     val backStackEntry by navController.currentBackStackEntryAsState()

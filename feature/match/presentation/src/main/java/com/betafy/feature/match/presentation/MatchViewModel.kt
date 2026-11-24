@@ -32,6 +32,7 @@ class MatchViewModel @Inject constructor(
     private val _state = MutableStateFlow(MatchUiState())
     val state: StateFlow<MatchUiState> = _state.asStateFlow()
     private var userId: String = ""
+    private val skipped = mutableSetOf<String>()
 
     fun open(userId: String) {
         this.userId = userId
@@ -44,6 +45,16 @@ class MatchViewModel @Inject constructor(
             return
         }
         viewModelScope.launch { load(notice = null) }
+    }
+
+    fun skip(line: MatchLine) {
+        skipped += line.key
+        _state.update { state ->
+            state.copy(
+                writerLines = state.writerLines.filter { it.key !in skipped },
+                readerLines = state.readerLines.filter { it.key !in skipped }
+            )
+        }
     }
 
     fun propose(line: MatchLine) {
@@ -72,8 +83,8 @@ class MatchViewModel @Inject constructor(
                     notice = notice,
                     hasReaderProfile = board.hasReaderProfile,
                     hasOpenRequests = board.hasOpenRequests,
-                    writerLines = board.writerLines,
-                    readerLines = board.readerLines
+                    writerLines = board.writerLines.filter { it.key !in skipped },
+                    readerLines = board.readerLines.filter { it.key !in skipped }
                 )
             },
             onFailure = { error ->
