@@ -25,7 +25,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -83,7 +82,6 @@ fun ProfileEditRoute(
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProfileEditScreen(
     state: ProfileEditUiState,
@@ -292,43 +290,17 @@ fun ProfileEditScreen(
                         )
                     }
 
-                    SectionLabel("Жанры")
+                    GenresCard(
+                        genres = state.genres,
+                        selectedIds = state.selectedGenreIds,
+                        onToggle = onToggleGenre
+                    )
 
-                    FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(BetafySpacing.xs),
-                        verticalArrangement = Arrangement.spacedBy(BetafySpacing.xs)
-                    ) {
-                        state.genres.forEach { genre ->
-                            FilterChip(
-                                selected = genre.id in state.selectedGenreIds,
-                                onClick = {
-                                    onToggleGenre(genre.id)
-                                },
-                                label = {
-                                    Text(genre.name)
-                                }
-                            )
-                        }
-                    }
-
-                    SectionLabel("Компетенции")
-
-                    FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(BetafySpacing.xs),
-                        verticalArrangement = Arrangement.spacedBy(BetafySpacing.xs)
-                    ) {
-                        state.feedbackTypes.forEach { type ->
-                            FilterChip(
-                                selected = type.id in state.selectedFeedbackTypeIds,
-                                onClick = {
-                                    onToggleFeedbackType(type.id)
-                                },
-                                label = {
-                                    Text(type.name)
-                                }
-                            )
-                        }
-                    }
+                    CompetenciesCard(
+                        types = state.feedbackTypes,
+                        selectedIds = state.selectedFeedbackTypeIds,
+                        onToggle = onToggleFeedbackType
+                    )
                 }
 
                 state.error?.let {

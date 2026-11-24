@@ -1,8 +1,11 @@
 package com.betafy.feature.profile.presentation.profileEdit
 
+import android.util.Log
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.betafy.feature.profile.domain.model.FeedbackType
+import com.betafy.feature.profile.domain.model.Genre
 import com.betafy.feature.profile.domain.repository.MyProfileRepository
 import com.betafy.feature.profile.domain.repository.ProfileDeleteRepository
 import com.betafy.feature.profile.domain.repository.ProfileRepository
@@ -44,13 +47,19 @@ class ProfileEditViewModel @Inject constructor(
             }
             _state.update { it.copy(isLoading = true, userId = uid, error = null) }
 
-            var genres = emptyList<com.betafy.feature.profile.domain.model.Genre>()
-            var types = emptyList<com.betafy.feature.profile.domain.model.FeedbackType>()
+            var genres = emptyList<Genre>()
+            var types = emptyList<FeedbackType>()
 
             if (kind == ProfileKind.READER) {
                 repository.getGenres()
-                    .onSuccess { genres = it }
-                    .onFailure { e -> _state.update { it.copy(error = e.message) } }
+                    .onSuccess {
+                        genres = it
+                        Log.d("GenresDebug", "loaded=${it.size}: ${it.joinToString { g -> "${g.id}=${g.name}" }}")
+                    }
+                    .onFailure { e ->
+                        Log.e("GenresDebug", "getGenres failed", e)
+                        _state.update { it.copy(error = e.message) }
+                    }
                 repository.getFeedbackTypes()
                     .onSuccess { types = it }
                     .onFailure { e -> _state.update { it.copy(error = e.message) } }
@@ -86,10 +95,8 @@ class ProfileEditViewModel @Inject constructor(
                                     price = r.price?.let { p ->
                                         if (p % 1.0 == 0.0) p.toLong().toString() else p.toString()
                                     }.orEmpty(),
-                                    selectedGenreIds = genres.filter { it.name in r.genres }
-                                        .map { it.id }.toSet(),
-                                    selectedFeedbackTypeIds = types.filter { it.name in r.feedbackTypes }
-                                        .map { it.id }.toSet()
+                                    selectedGenreIds = r.genreIds.toSet(),
+                                    selectedFeedbackTypeIds = r.feedbackTypeIds.toSet()
                                 )
                             } ?: base.copy(error = "Профиль ридера не найден")
 

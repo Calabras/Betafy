@@ -52,8 +52,6 @@ class MyProfileRepositoryImpl @Inject constructor(
         val writerJob = async { node(N.WRITER_PROFILES).child(uid).snapshot() }
         val readerAltJob = async { orNull { node(N.READER_PROFILES_ALT).child(uid).snapshot() } }
         val writerAltJob = async { orNull { node(N.WRITER_PROFILES_ALT).child(uid).snapshot() } }
-        val readerGenresJob = async { node(N.READER_GENRES).child(uid).snapshot() }
-        val readerFeedbackJob = async { node(N.READER_FEEDBACK_TYPES).child(uid).snapshot() }
         val genresJob = async { node(N.GENRES).snapshot() }
         val feedbackJob = async { node(N.FEEDBACK_TYPES).snapshot() }
         val matchesJob = async { node(N.MATCHES).orderByChild(N.READER_ID).equalTo(uid).snapshot() }
@@ -101,10 +99,12 @@ class MyProfileRepositoryImpl @Inject constructor(
                 isAvailable = readerSnap.flag(N.IS_AVAILABLE),
                 cooperationType = readerSnap.text(N.COOPERATION_TYPE),
                 price = readerSnap.number(N.PRICE)?.toDouble(),
-                genres = readerGenresJob.await().children.mapNotNull { genreNames[it.key] },
-                feedbackTypes = readerFeedbackJob.await().children.mapNotNull { feedbackNames[it.key] },
+                genres = readerSnap.idList(N.GENRE_IDS).map { genreNames[it] ?: it },
+                feedbackTypes = readerSnap.idList(N.FEEDBACK_TYPE_IDS).map { feedbackNames[it] ?: it },
                 matchesCount = readerMatchIds.size,
-                reviews = readerReviews.map { it.toInfo(authorNames) }
+                reviews = readerReviews.map { it.toInfo(authorNames) },
+                genreIds = readerSnap.idList(N.GENRE_IDS),
+                feedbackTypeIds = readerSnap.idList(N.FEEDBACK_TYPE_IDS)
             )
         } else {
             null
@@ -200,6 +200,9 @@ private fun DataSnapshot.number(key: String): Number? = when (val raw = child(ke
     is String -> raw.toDoubleOrNull()
     else -> null
 }
+
+private fun DataSnapshot.idList(key: String): List<String> =
+    child(key).children.mapNotNull { it.value?.toString() }.filter { it.isNotBlank() }
 
 private fun DataSnapshot.flag(key: String): Boolean = child(key).value as? Boolean ?: false
 

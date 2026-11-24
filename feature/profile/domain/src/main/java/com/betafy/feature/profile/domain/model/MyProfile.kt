@@ -24,7 +24,9 @@ data class ReaderProfileInfo(
     val genres: List<String>,
     val feedbackTypes: List<String>,
     val matchesCount: Int,
-    val reviews: List<ReviewInfo>
+    val reviews: List<ReviewInfo>,
+    val genreIds: List<String> = emptyList(),
+    val feedbackTypeIds: List<String> = emptyList()
 ) {
     val rating: Double?
         get() = reviews.takeIf { it.isNotEmpty() }?.map { it.rating }?.average()

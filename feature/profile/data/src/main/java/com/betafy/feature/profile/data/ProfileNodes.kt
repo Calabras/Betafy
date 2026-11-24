@@ -2,11 +2,13 @@ package com.betafy.feature.profile.data
 
 internal object ProfileNodes {
     const val USERS = "Users"
-    const val READER_PROFILES = "beta_reader_profiles"
-    const val WRITER_PROFILES = "writer_profiles"
-    const val READER_PROFILES_ALT = "ReaderProfiles"
-    const val WRITER_PROFILES_ALT = "WriterProfiles"
+    const val READER_PROFILES = "ReaderProfiles"
+    const val WRITER_PROFILES = "WriterProfiles"
+    const val READER_PROFILES_ALT = "beta_reader_profiles"
+    const val WRITER_PROFILES_ALT = "writer_profiles"
     const val READER_GENRES = "reader_genres"
+    const val GENRE_IDS = "genre_ids"
+    const val FEEDBACK_TYPE_IDS = "feedback_type_ids"
     const val READER_FEEDBACK_TYPES = "reader_feedback_types"
     const val GENRES = "genres"
     const val FEEDBACK_TYPES = "feedback_types"
