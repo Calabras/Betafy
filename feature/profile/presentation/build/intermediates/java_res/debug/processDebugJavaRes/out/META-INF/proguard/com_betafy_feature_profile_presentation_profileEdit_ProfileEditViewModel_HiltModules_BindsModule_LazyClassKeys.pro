@@ -1,1 +1,0 @@
--keep,allowobfuscation,allowshrinking class com.betafy.feature.profile.presentation.profileEdit.ProfileEditViewModel

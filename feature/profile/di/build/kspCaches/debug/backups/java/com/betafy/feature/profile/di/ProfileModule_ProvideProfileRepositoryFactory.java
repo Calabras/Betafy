@@ -1,7 +1,7 @@
 package com.betafy.feature.profile.di;
 
 import com.betafy.feature.profile.data.ProfileRemoteDataSource;
-import com.betafy.feature.profile.domain.repository.ProfileRepository;
+import com.betafy.feature.profile.domain.ProfileRepository;
 import dagger.internal.DaggerGenerated;
 import dagger.internal.Factory;
 import dagger.internal.Preconditions;
