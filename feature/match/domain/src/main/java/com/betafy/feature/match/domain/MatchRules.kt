@@ -16,9 +16,6 @@ object MatchRules {
         now: Long = 0L
     ): Int? {
         val raw = rawPercent(work, request, reader, matches, today, now) ?: return null
-        today: String
-    ): Int? {
-        val raw = rawPercent(work, request, reader, matches, today) ?: return null
         return round(raw).toInt().coerceIn(0, 100)
     }
 
@@ -87,16 +84,6 @@ object MatchRules {
         if (value == ACCEPTED) return true
         if (value != WAITING) return false
         return swipeStillHidden(match.createdAt, now)
-    private fun blocked(matches: List<StoredMatch>, requestId: String, readerId: String): Boolean =
-        matches.any { match ->
-            match.requestId == requestId &&
-                match.readerId == readerId &&
-                blocks(match.status)
-        }
-
-    private fun blocks(status: String): Boolean {
-        val value = status.trim().lowercase()
-        return value == WAITING || value == ACCEPTED
     }
 
     private fun sameLanguage(workLanguage: String, readerLanguage: String): Boolean {

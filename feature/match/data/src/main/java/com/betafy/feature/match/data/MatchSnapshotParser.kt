@@ -1,7 +1,6 @@
 package com.betafy.feature.match.data
 
 import com.betafy.feature.match.domain.model.MatchCatalog
-
 import com.betafy.feature.match.domain.model.PersonName
 import com.betafy.feature.match.domain.model.ReaderCard
 import com.betafy.feature.match.domain.model.RequestCard
@@ -73,12 +72,9 @@ object MatchSnapshotParser {
                 id = id,
                 requestId = raw["request_id"]?.toString().orEmpty(),
                 readerId = raw["reader_id"]?.toString().orEmpty(),
-
                 status = raw["status"]?.toString().orEmpty(),
                 initiatorId = raw["initiator_id"]?.toString().orEmpty(),
                 createdAt = raw["created_at"].asLong()
-                status = raw["status"]?.toString().orEmpty()
-
             )
         }
         return MatchCatalog(
@@ -87,7 +83,6 @@ object MatchSnapshotParser {
             requests = requestCards,
             matches = stored,
             names = names(users),
-
             people = people(users),
             genreNames = catalogNames(genres),
             feedbackNames = catalogNames(feedbackTypes)
@@ -103,8 +98,6 @@ object MatchSnapshotParser {
         return when (raw) {
             is Map<*, *> -> raw.entries.mapNotNull { (key, value) ->
                 if (value != true || key == null) null else key.toString()
-                if (value == false || value == null || key == null) null else key.toString()
-
             }.filter { it.isNotBlank() }
             else -> raw.asStringList()
         }
@@ -140,15 +133,6 @@ object MatchSnapshotParser {
                 }
                 else -> null
             }
-
-        users.mapNotNull { (id, value) ->
-            val name = when (value) {
-                is Map<*, *> -> value["username"]?.toString()
-                is String -> value
-                else -> null
-            }?.takeIf { it.isNotBlank() } ?: return@mapNotNull null
-            id to name
-
         }.toMap()
 
     private fun catalogNames(node: Map<String, Any?>): Map<String, String> =
@@ -171,7 +155,6 @@ private fun Any?.asRecord(): Map<String, Any?>? {
 
 internal fun Any?.asNodeMap(): Map<String, Any?> = asRecord().orEmpty()
 
-
 internal fun Any?.asLong(): Long = when (this) {
     is Long -> this
     is Int -> toLong()
@@ -179,7 +162,6 @@ internal fun Any?.asLong(): Long = when (this) {
     is String -> toLongOrNull() ?: 0L
     else -> 0L
 }
-
 
 internal fun Any?.asInt(): Int = when (this) {
     is Int -> this

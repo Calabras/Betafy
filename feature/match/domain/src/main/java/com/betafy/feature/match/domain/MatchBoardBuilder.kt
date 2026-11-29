@@ -10,7 +10,6 @@ import com.betafy.feature.match.domain.model.WorkCard
 
 object MatchBoardBuilder {
     fun build(catalog: MatchCatalog, userId: String, today: String, now: Long = 0L): MatchBoard {
-    fun build(catalog: MatchCatalog, userId: String, today: String): MatchBoard {
         val reader = catalog.readers.firstOrNull { it.userId == userId }
         val ownWorkIds = catalog.works.filter { it.writerId == userId }.map { it.id }.toSet()
         val openOwn = catalog.requests.filter { it.workId in ownWorkIds && MatchRules.isOpen(it, today) }
@@ -18,7 +17,6 @@ object MatchBoardBuilder {
             val work = catalog.works.firstOrNull { it.id == request.workId } ?: return@flatMap emptyList()
             catalog.readers.mapNotNull { candidate ->
                 line(catalog, work, request, candidate, today, now, writerSide = true)
-                line(catalog, work, request, candidate, today, writerSide = true)
             }
         }.sortedWith(writerOrder(catalog))
         val readerLines = if (reader == null) {
@@ -28,7 +26,6 @@ object MatchBoardBuilder {
                 val work = catalog.works.firstOrNull { it.id == request.workId } ?: return@mapNotNull null
                 if (work.writerId == userId) return@mapNotNull null
                 line(catalog, work, request, reader, today, now, writerSide = false)
-                line(catalog, work, request, reader, today, writerSide = false)
             }.sortedWith(compareByDescending<MatchLine> { it.score }.thenBy { it.title })
         }
         return MatchBoard(
@@ -58,10 +55,6 @@ object MatchBoardBuilder {
         val visible = listOf(firstName, lastName).filter { it.isNotBlank() }.joinToString(" ")
             .ifBlank { username }
             .ifBlank { "Пользователь" }
-        writerSide: Boolean
-    ): MatchLine? {
-        val score = MatchRules.percent(work, request, reader, catalog.matches, today) ?: return null
-        val counterpartId = if (writerSide) reader.userId else work.writerId
         return MatchLine(
             requestId = request.id,
             readerId = reader.userId,
@@ -122,13 +115,6 @@ object MatchBoardBuilder {
             rest += MatchTrait("Опыт: $experience", false)
         }
         return shared + rest
-    }
-
-            counterpart = catalog.names[counterpartId]?.takeIf { it.isNotBlank() } ?: "Пользователь",
-            score = score,
-            caption = caption(catalog, work, request),
-            writerSide = writerSide
-        )
     }
 
     private fun caption(catalog: MatchCatalog, work: WorkCard, request: RequestCard): String {

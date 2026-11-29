@@ -71,8 +71,6 @@ class MatchRulesTest {
 
     private fun pairs(catalog: MatchCatalog, userId: String, now: Long = 0L): List<Pair<String, Int>> =
         MatchBoardBuilder.build(catalog, userId, TODAY, now).writerLines.map { it.counterpart to it.score }
-    private fun pairs(catalog: MatchCatalog, userId: String): List<Pair<String, Int>> =
-        MatchBoardBuilder.build(catalog, userId, TODAY).writerLines.map { it.counterpart to it.score }
 
     private fun requests(catalog: MatchCatalog, userId: String): List<Pair<String, Int>> =
         MatchBoardBuilder.build(catalog, userId, TODAY).readerLines.map { it.title to it.score }

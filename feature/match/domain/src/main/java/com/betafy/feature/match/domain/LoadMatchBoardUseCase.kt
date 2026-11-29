@@ -14,7 +14,6 @@ class LoadMatchBoardUseCase(
         }
         return repository.loadCatalog().map { catalog ->
             MatchBoardBuilder.build(catalog, userId, today(), System.currentTimeMillis())
-            MatchBoardBuilder.build(catalog, userId, today())
         }
     }
 

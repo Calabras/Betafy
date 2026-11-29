@@ -6,8 +6,6 @@ import com.betafy.feature.match.domain.LoadIncomingInterestsUseCase
 import com.betafy.feature.match.domain.LoadMatchBoardUseCase
 import com.betafy.feature.match.domain.ProposeMatchUseCase
 import com.betafy.feature.match.domain.SwipeLog
-import com.betafy.feature.match.domain.LoadMatchBoardUseCase
-import com.betafy.feature.match.domain.ProposeMatchUseCase
 import com.betafy.feature.match.domain.model.MatchLine
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -34,7 +32,6 @@ class MatchViewModel @Inject constructor(
     private val propose: ProposeMatchUseCase,
     private val incoming: LoadIncomingInterestsUseCase,
     private val swipes: SwipeLog
-    private val propose: ProposeMatchUseCase
 ) : ViewModel() {
     private val _state = MutableStateFlow(MatchUiState())
     val state: StateFlow<MatchUiState> = _state.asStateFlow()
