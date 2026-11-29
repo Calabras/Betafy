@@ -173,12 +173,14 @@ fun AppNavigation() {
                 },
                 matchContent = {
                     MatchScreen(userId = session.currentUserId().orEmpty())
+
                 },
                 bell = { item ->
                     NotificationBell(
                         accent = item.accent.colors().accent,
                         viewModel = inbox
                     )
+
                 }
             )
         }

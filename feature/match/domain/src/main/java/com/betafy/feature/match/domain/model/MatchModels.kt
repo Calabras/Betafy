@@ -52,6 +52,7 @@ data class PersonName(
 data class MatchTrait(
     val label: String,
     val shared: Boolean
+    val status: String
 )
 
 data class MatchCatalog(

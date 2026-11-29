@@ -9,6 +9,11 @@ import com.betafy.feature.match.domain.LoadMatchBoardUseCase
 import com.betafy.feature.match.domain.MatchRepository
 import com.betafy.feature.match.domain.ProposeMatchUseCase
 import com.betafy.feature.match.domain.SwipeLog
+import com.betafy.feature.match.data.MatchRemoteDataSource
+import com.betafy.feature.match.data.MatchRepositoryImpl
+import com.betafy.feature.match.domain.LoadMatchBoardUseCase
+import com.betafy.feature.match.domain.MatchRepository
+import com.betafy.feature.match.domain.ProposeMatchUseCase
 import com.google.firebase.database.FirebaseDatabase
 import dagger.Module
 import dagger.Provides
@@ -23,12 +28,14 @@ object MatchModule {
 
     @Provides
     @Singleton
+
     fun provideSwipeLog(
         @ApplicationContext context: Context
     ): SwipeLog = LocalSwipeLog(context)
 
     @Provides
     @Singleton
+
     fun provideMatchRemoteDataSource(
         database: FirebaseDatabase
     ): MatchRemoteDataSource = MatchRemoteDataSource(database)
@@ -40,6 +47,7 @@ object MatchModule {
     ): MatchRepository = MatchRepositoryImpl(dataSource)
 
     @Provides
+
     fun provideLoadIncomingInterestsUseCase(
         repository: MatchRepository
     ): LoadIncomingInterestsUseCase = LoadIncomingInterestsUseCase(repository)

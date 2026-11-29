@@ -50,6 +50,7 @@ fun NavigationScreen(
     writerCreateEnabled: Boolean = true,
     userName: String = "",
     bell: (@Composable (NavigationBottomModel) -> Unit)? = null,
+
     matchContent: @Composable () -> Unit = { PlaceholderScreen("Мэтч") },
     navController: NavHostController = rememberNavController()
 ) {
