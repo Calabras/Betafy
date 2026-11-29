@@ -1,10 +1,11 @@
-package com.betafy.feature.profile.presentation
+package com.betafy.feature.profile.presentation.profileEdit
 
 import com.betafy.feature.profile.domain.ProfileRules
 import com.betafy.feature.profile.domain.model.FeedbackType
 import com.betafy.feature.profile.domain.model.Genre
 import com.betafy.feature.profile.domain.model.ReaderProfile
 import com.betafy.feature.profile.domain.model.WriterProfile
+import com.betafy.feature.profile.presentation.ProfileKind
 
 data class ProfileEditUiState(
     val kind: ProfileKind = ProfileKind.READER,
@@ -22,10 +23,13 @@ data class ProfileEditUiState(
     val selectedFeedbackTypeIds: Set<String> = emptySet(),
     val isLoading: Boolean = false,
     val loaded: Boolean = false,
+    val isEditing: Boolean = false,
     val alreadyExists: Boolean = false,
     val isSaving: Boolean = false,
+    val isDeleting: Boolean = false,
     val error: String? = null,
-    val saved: Boolean = false
+    val saved: Boolean = false,
+    val deleted: Boolean = false
 ) {
     fun inputProblem(): String? = if (kind == ProfileKind.READER) {
         ProfileRules.readerProblem(toReader(), genres.size, feedbackTypes.size)

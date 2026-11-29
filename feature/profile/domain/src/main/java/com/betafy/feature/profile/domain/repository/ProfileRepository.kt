@@ -1,4 +1,4 @@
-package com.betafy.feature.profile.domain
+package com.betafy.feature.profile.domain.repository
 
 import com.betafy.feature.profile.domain.model.FeedbackType
 import com.betafy.feature.profile.domain.model.Genre

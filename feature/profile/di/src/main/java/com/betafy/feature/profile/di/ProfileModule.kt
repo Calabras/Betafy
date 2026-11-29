@@ -8,7 +8,7 @@ import com.betafy.feature.profile.domain.GetFeedbackTypesUseCase
 import com.betafy.feature.profile.domain.GetGenresUseCase
 import com.betafy.feature.profile.domain.GetReaderProfileUseCase
 import com.betafy.feature.profile.domain.GetWriterProfileUseCase
-import com.betafy.feature.profile.domain.ProfileRepository
+import com.betafy.feature.profile.domain.repository.ProfileRepository
 import com.betafy.feature.profile.domain.ProfileTrace
 import com.betafy.feature.profile.domain.SaveReaderProfileUseCase
 import com.betafy.feature.profile.domain.SaveWriterProfileUseCase

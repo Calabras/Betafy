@@ -2,14 +2,17 @@ package com.betafy.betafyapp
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.compose.runtime.getValue
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.betafy.feature.chats.presentation.ChatsScreen
 import com.betafy.feature.chats.presentation.ChatsViewModel
 import com.betafy.feature.auth.presentation.LoginScreen
@@ -20,15 +23,14 @@ import com.betafy.feature.match.presentation.MatchViewModel
 import com.betafy.feature.notification.presentation.NotificationBell
 import com.betafy.feature.notification.presentation.NotificationInboxViewModel
 import com.betafy.feature.notification.presentation.NotificationKinds
-import com.betafy.feature.profile.presentation.ProfileCabinetViewModel
-import com.betafy.feature.profile.presentation.ProfileEditScreen
+import com.betafy.feature.profile.presentation.MyProfileRoute
 import com.betafy.feature.profile.presentation.ProfileKind
 import com.betafy.feature.profile.presentation.ProfileRoutes
+import com.betafy.feature.profile.presentation.profileEdit.ProfileEditRoute
 import com.betafy.feature.splash.presentation.SplashScreen
 import com.betafy.presentation.navigation.screen.NavigationScreen
 import com.betafy.presentation.navigation.screen.colors
 import kotlinx.coroutines.delay
-import androidx.compose.runtime.getValue
 
 private const val SPLASH = "splash"
 private const val LOGIN = "login"
@@ -135,10 +137,8 @@ fun AppNavigation() {
         // ====================================================
 
         composable(HOME) {
-            val cabinet: ProfileCabinetViewModel = hiltViewModel()
             val matching: MatchViewModel = hiltViewModel()
             val chats: ChatsViewModel = hiltViewModel()
-            val cabinetState by cabinet.state.collectAsStateWithLifecycle()
             val userName by session.username.collectAsStateWithLifecycle()
             val chatState by chats.state.collectAsStateWithLifecycle()
             val lifecycleOwner = LocalLifecycleOwner.current
@@ -159,7 +159,6 @@ fun AppNavigation() {
                     val userId = session.currentUserId()
                     chats.start(userId.orEmpty())
                     inbox.open(userId.orEmpty())
-                    cabinet.refresh(userId)
                     session.refreshUsername()
                     matching.deliverIncoming(userId.orEmpty()) { matchId, text ->
                         inbox.ensure(userId.orEmpty(), NotificationKinds.INTEREST, text, matchId)
@@ -170,24 +169,20 @@ fun AppNavigation() {
             NavigationScreen(
                 userName = userName,
                 chatsUnread = chatState.unread,
-                readerCreateEnabled = cabinetState.checked && !cabinetState.readerExists,
-                writerCreateEnabled = cabinetState.checked && !cabinetState.writerExists,
-                onLogout = {
-                    session.signOut()
-
-                    navController.navigate(LOGIN) {
-                        popUpTo(HOME) {
-                            inclusive = true
-                        }
-
-                        launchSingleTop = true
-                    }
-                },
-                onCreateReader = {
-                    navController.navigate(ProfileRoutes.READER)
-                },
-                onCreateWriter = {
-                    navController.navigate(ProfileRoutes.WRITER)
+                profileContent = {
+                    MyProfileRoute(
+                        onLogout = {
+                            session.signOut()
+                            navController.navigate(LOGIN) {
+                                popUpTo(HOME) { inclusive = true }
+                                launchSingleTop = true
+                            }
+                        },
+                        onCreateReader = { navController.navigate(ProfileRoutes.create(ProfileKind.READER)) },
+                        onCreateWriter = { navController.navigate(ProfileRoutes.create(ProfileKind.WRITER)) },
+                        onOpenReaderSettings = { navController.navigate(ProfileRoutes.edit(ProfileKind.READER)) },
+                        onOpenWriterSettings = { navController.navigate(ProfileRoutes.edit(ProfileKind.WRITER)) }
+                    )
                 },
                 matchContent = {
                     MatchScreen(userId = session.currentUserId().orEmpty())
@@ -210,24 +205,19 @@ fun AppNavigation() {
             )
         }
 
-        composable(ProfileRoutes.READER) {
-            ProfileEditScreen(
-                kind = ProfileKind.READER,
-                userId = session.currentUserId(),
-                onBack = { navController.popBackStack() },
-                onSaved = { message ->
-                    inbox.record(session.currentUserId().orEmpty(), NotificationKinds.PROFILE, message)
-                    navController.popBackStack()
+        composable(
+            route = ProfileRoutes.PATTERN,
+            arguments = listOf(
+                navArgument(ProfileRoutes.ARG_KIND) { type = NavType.StringType },
+                navArgument(ProfileRoutes.ARG_EDIT) {
+                    type = NavType.BoolType
+                    defaultValue = false
                 }
             )
-        }
-
-        composable(ProfileRoutes.WRITER) {
-            ProfileEditScreen(
-                kind = ProfileKind.WRITER,
-                userId = session.currentUserId(),
+        ) {
+            ProfileEditRoute(
                 onBack = { navController.popBackStack() },
-                onSaved = { message ->
+                onDone = { message ->
                     inbox.record(session.currentUserId().orEmpty(), NotificationKinds.PROFILE, message)
                     navController.popBackStack()
                 }

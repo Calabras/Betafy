@@ -1,6 +1,6 @@
 package com.betafy.feature.profile.data
 
-import com.betafy.feature.profile.domain.ProfileRepository
+import com.betafy.feature.profile.domain.repository.ProfileRepository
 import com.betafy.feature.profile.domain.model.FeedbackType
 import com.betafy.feature.profile.domain.model.Genre
 import com.betafy.feature.profile.domain.model.ReaderProfile
