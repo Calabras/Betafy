@@ -1,6 +1,7 @@
 package com.betafy.feature.match.data
 
 import com.betafy.feature.match.domain.model.MatchCatalog
+import com.betafy.feature.match.domain.model.PersonName
 import com.betafy.feature.match.domain.model.ReaderCard
 import com.betafy.feature.match.domain.model.RequestCard
 import com.betafy.feature.match.domain.model.StoredMatch
@@ -71,7 +72,9 @@ object MatchSnapshotParser {
                 id = id,
                 requestId = raw["request_id"]?.toString().orEmpty(),
                 readerId = raw["reader_id"]?.toString().orEmpty(),
-                status = raw["status"]?.toString().orEmpty()
+                status = raw["status"]?.toString().orEmpty(),
+                initiatorId = raw["initiator_id"]?.toString().orEmpty(),
+                createdAt = raw["created_at"].asLong()
             )
         }
         return MatchCatalog(
@@ -80,6 +83,7 @@ object MatchSnapshotParser {
             requests = requestCards,
             matches = stored,
             names = names(users),
+            people = people(users),
             genreNames = catalogNames(genres),
             feedbackNames = catalogNames(feedbackTypes)
         )
@@ -93,20 +97,42 @@ object MatchSnapshotParser {
         val raw = node[parentId] ?: return emptyList()
         return when (raw) {
             is Map<*, *> -> raw.entries.mapNotNull { (key, value) ->
-                if (value == false || value == null || key == null) null else key.toString()
+                if (value != true || key == null) null else key.toString()
             }.filter { it.isNotBlank() }
             else -> raw.asStringList()
         }
     }
 
     private fun names(users: Map<String, Any?>): Map<String, String> =
+        people(users).mapValues { (_, person) ->
+            person.username.ifBlank {
+                listOf(person.firstName, person.lastName).filter { it.isNotBlank() }.joinToString(" ")
+            }
+        }.filterValues { it.isNotBlank() }
+
+    private fun people(users: Map<String, Any?>): Map<String, PersonName> =
         users.mapNotNull { (id, value) ->
-            val name = when (value) {
-                is Map<*, *> -> value["username"]?.toString()
-                is String -> value
+            when (value) {
+                is String -> id to PersonName(username = value)
+                is Map<*, *> -> {
+                    val username = value["username"]?.toString().orEmpty()
+                    val full = value["fullName"]?.toString()?.trim().orEmpty()
+                        .ifBlank { value["full_name"]?.toString()?.trim().orEmpty() }
+                    val parts = full.split(Regex("\\s+")).filter { it.isNotBlank() }
+                    val first = value["first_name"]?.toString()?.trim().orEmpty()
+                        .ifBlank { value["firstName"]?.toString()?.trim().orEmpty() }
+                        .ifBlank { parts.firstOrNull().orEmpty() }
+                    val last = value["last_name"]?.toString()?.trim().orEmpty()
+                        .ifBlank { value["lastName"]?.toString()?.trim().orEmpty() }
+                        .ifBlank { parts.drop(1).joinToString(" ") }
+                    if (username.isBlank() && first.isBlank() && last.isBlank()) {
+                        null
+                    } else {
+                        id to PersonName(username = username, firstName = first, lastName = last)
+                    }
+                }
                 else -> null
-            }?.takeIf { it.isNotBlank() } ?: return@mapNotNull null
-            id to name
+            }
         }.toMap()
 
     private fun catalogNames(node: Map<String, Any?>): Map<String, String> =
@@ -128,6 +154,14 @@ private fun Any?.asRecord(): Map<String, Any?>? {
 }
 
 internal fun Any?.asNodeMap(): Map<String, Any?> = asRecord().orEmpty()
+
+internal fun Any?.asLong(): Long = when (this) {
+    is Long -> this
+    is Int -> toLong()
+    is Double -> toLong()
+    is String -> toLongOrNull() ?: 0L
+    else -> 0L
+}
 
 internal fun Any?.asInt(): Int = when (this) {
     is Int -> this

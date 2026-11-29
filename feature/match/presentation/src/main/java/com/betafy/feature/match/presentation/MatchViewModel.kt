@@ -2,8 +2,10 @@ package com.betafy.feature.match.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.betafy.feature.match.domain.LoadIncomingInterestsUseCase
 import com.betafy.feature.match.domain.LoadMatchBoardUseCase
 import com.betafy.feature.match.domain.ProposeMatchUseCase
+import com.betafy.feature.match.domain.SwipeLog
 import com.betafy.feature.match.domain.model.MatchLine
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -27,7 +29,9 @@ data class MatchUiState(
 @HiltViewModel
 class MatchViewModel @Inject constructor(
     private val loadBoard: LoadMatchBoardUseCase,
-    private val propose: ProposeMatchUseCase
+    private val propose: ProposeMatchUseCase,
+    private val incoming: LoadIncomingInterestsUseCase,
+    private val swipes: SwipeLog
 ) : ViewModel() {
     private val _state = MutableStateFlow(MatchUiState())
     val state: StateFlow<MatchUiState> = _state.asStateFlow()
@@ -44,6 +48,18 @@ class MatchViewModel @Inject constructor(
             return
         }
         viewModelScope.launch { load(notice = null) }
+    }
+
+    fun skip(line: MatchLine) {
+        val now = System.currentTimeMillis()
+        swipes.remember(userId, line.key, now)
+        val hidden = swipes.hidden(userId, now)
+        _state.update { state ->
+            state.copy(
+                writerLines = state.writerLines.filter { it.key !in hidden },
+                readerLines = state.readerLines.filter { it.key !in hidden }
+            )
+        }
     }
 
     fun propose(line: MatchLine) {
@@ -63,17 +79,27 @@ class MatchViewModel @Inject constructor(
         }
     }
 
+    fun deliverIncoming(userId: String, deliver: (matchId: String, text: String) -> Unit) {
+        if (userId.isBlank()) return
+        viewModelScope.launch {
+            incoming(userId).onSuccess { items ->
+                items.forEach { deliver(it.matchId, it.text) }
+            }
+        }
+    }
+
     private suspend fun load(notice: String?) {
         _state.update { it.copy(loading = true, error = null, notice = notice, pendingKey = null) }
         loadBoard(userId).fold(
             onSuccess = { board ->
+                val hidden = swipes.hidden(userId, System.currentTimeMillis())
                 _state.value = MatchUiState(
                     loading = false,
                     notice = notice,
                     hasReaderProfile = board.hasReaderProfile,
                     hasOpenRequests = board.hasOpenRequests,
-                    writerLines = board.writerLines,
-                    readerLines = board.readerLines
+                    writerLines = board.writerLines.filter { it.key !in hidden },
+                    readerLines = board.readerLines.filter { it.key !in hidden }
                 )
             },
             onFailure = { error ->
