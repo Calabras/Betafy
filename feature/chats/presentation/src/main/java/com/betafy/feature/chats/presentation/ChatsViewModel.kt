@@ -2,6 +2,8 @@ package com.betafy.feature.chats.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.betafy.feature.chats.domain.ChatPreferences
+import com.betafy.feature.chats.domain.ChatPreferencesStore
 import com.betafy.feature.chats.domain.MarkMessagesReadUseCase
 import com.betafy.feature.chats.domain.ObserveChatsUseCase
 import com.betafy.feature.chats.domain.ObserveMessagesUseCase
@@ -40,9 +42,12 @@ data class ChatsUiState(
     val loading: Boolean = true,
     val error: String? = null,
     val chats: List<ChatSummary> = emptyList(),
-    val opened: OpenedChat? = null
+    val opened: OpenedChat? = null,
+    val preferences: ChatPreferences = ChatPreferences()
 ) {
     val unread: Int get() = chats.sumOf { it.unread }
+    val orderedChats: List<ChatSummary>
+        get() = chats.sortedByDescending { it.matchId in preferences.pinned }
 }
 
 @HiltViewModel
@@ -51,7 +56,8 @@ class ChatsViewModel @Inject constructor(
     private val observeMessages: ObserveMessagesUseCase,
     private val openChat: OpenChatUseCase,
     private val sendMessage: SendMessageUseCase,
-    private val markRead: MarkMessagesReadUseCase
+    private val markRead: MarkMessagesReadUseCase,
+    private val preferencesStore: ChatPreferencesStore
 ) : ViewModel() {
     private val _state = MutableStateFlow(ChatsUiState())
     val state: StateFlow<ChatsUiState> = _state.asStateFlow()
@@ -64,17 +70,19 @@ class ChatsViewModel @Inject constructor(
     private var openedToken: Int = 0
     private var listJob: Job? = null
     private var messagesJob: Job? = null
+    private var visible = false
 
     fun start(userId: String) {
+        if (this.userId == userId && listJob?.isActive == true) return
+        listJob?.cancel()
+        closeThread()
+        this.userId = userId
+        signaled.clear()
         if (userId.isBlank()) {
-            this.userId = ""
             _state.value = ChatsUiState(loading = false, error = "Нужно войти в аккаунт")
             return
         }
-        if (this.userId == userId && listJob != null) return
-        this.userId = userId
-        signaled.clear()
-        listJob?.cancel()
+        _state.value = ChatsUiState(preferences = preferencesStore.load(userId))
         listJob = viewModelScope.launch {
             try {
                 observeChats(userId).collect { chats ->
@@ -104,7 +112,31 @@ class ChatsViewModel @Inject constructor(
         openRequested()
     }
 
+    fun togglePin(matchId: String) {
+        changePreferences { preferences ->
+            val pinned = preferences.pinned
+            preferences.copy(pinned = if (matchId in pinned) pinned - matchId else pinned + matchId)
+        }
+    }
+
+    fun toggleUnread(matchId: String) {
+        changePreferences { preferences ->
+            val unread = preferences.markedUnread
+            preferences.copy(markedUnread = if (matchId in unread) unread - matchId else unread + matchId)
+        }
+    }
+
+    private fun changePreferences(change: (ChatPreferences) -> ChatPreferences) {
+        if (userId.isBlank()) return
+        val previous = _state.value.preferences
+        val updated = change(previous)
+        if (previous == updated) return
+        preferencesStore.save(userId, updated)
+        _state.update { it.copy(preferences = updated) }
+    }
+
     fun select(summary: ChatSummary) {
+        changePreferences { it.copy(markedUnread = it.markedUnread - summary.matchId) }
         _state.update { it.copy(opened = OpenedChat(summary), error = null) }
         viewModelScope.launch {
             openChat(summary.id, summary.matchId).onFailure { error ->
@@ -121,7 +153,7 @@ class ChatsViewModel @Inject constructor(
                         else state.copy(opened = opened.copy(messages = messages))
                     }
                     val unread = messages.filter { !it.mine && !it.isRead }.map { it.id }
-                    if (unread.isNotEmpty()) markRead(summary.id, unread)
+                    if (visible && unread.isNotEmpty()) markRead(summary.id, unread)
                 }
             } catch (error: CancellationException) {
                 throw error
@@ -161,6 +193,14 @@ class ChatsViewModel @Inject constructor(
         }
     }
 
+    fun setVisible(visible: Boolean) {
+        this.visible = visible
+        if (!visible) return
+        val opened = _state.value.opened ?: return
+        val unread = opened.messages.filter { !it.mine && !it.isRead }.map { it.id }
+        if (unread.isNotEmpty()) viewModelScope.launch { markRead(opened.summary.id, unread) }
+    }
+
     fun closeThread() {
         messagesJob?.cancel()
         requestedMatchId = null
@@ -171,7 +211,7 @@ class ChatsViewModel @Inject constructor(
         val openedId = _state.value.opened?.summary?.id
         chats.forEach { chat ->
             val last = chat.lastMessage ?: return@forEach
-            if (last.mine || last.isRead || chat.id == openedId) return@forEach
+            if (last.mine || last.isRead || (visible && chat.id == openedId)) return@forEach
             if (!signaled.add(last.id)) return@forEach
             _incoming.tryEmit(
                 IncomingChat(

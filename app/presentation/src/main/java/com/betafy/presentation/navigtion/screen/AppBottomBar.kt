@@ -228,7 +228,7 @@ fun BetafyBottomBar(
                                 alpha = 1f - closeness
                             }
                     )
-                    if (item == NavigationBottomModel.Chats && chatsUnread > 0) {
+                    if (item == NavigationBottomModel.Chats && index != selectedIndex && chatsUnread > 0) {
                         ChatBadge(
                             count = chatsUnread,
                             modifier = Modifier

@@ -1,7 +1,8 @@
 package com.betafy.feature.chats.presentation
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -29,6 +30,8 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -37,8 +40,12 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -53,7 +60,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.betafy.betafyapp.core.uikit.theme.extendedColors
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.betafy.feature.chats.domain.ChatPreferences
 import com.betafy.feature.chats.domain.model.ChatMessage
 import com.betafy.feature.chats.domain.model.ChatSummary
 import java.text.SimpleDateFormat
@@ -72,13 +81,24 @@ fun ChatsScreen(
     LaunchedEffect(focusMatchId, focusToken, state.chats, state.loading) {
         viewModel.focus(focusMatchId, focusToken)
     }
+    LifecycleResumeEffect(viewModel) {
+        viewModel.setVisible(true)
+        onPauseOrDispose { viewModel.setVisible(false) }
+    }
+    DisposableEffect(viewModel) {
+        onDispose { viewModel.closeThread() }
+    }
     val opened = state.opened
+    BackHandler(enabled = opened != null, onBack = viewModel::closeThread)
     if (opened == null) {
         ChatList(
             loading = state.loading,
             error = state.error,
-            chats = state.chats,
-            onOpen = viewModel::select
+            chats = state.orderedChats,
+            preferences = state.preferences,
+            onOpen = viewModel::select,
+            onTogglePin = viewModel::togglePin,
+            onToggleUnread = viewModel::toggleUnread
         )
     } else {
         ChatThread(
@@ -96,7 +116,10 @@ private fun ChatList(
     loading: Boolean,
     error: String?,
     chats: List<ChatSummary>,
-    onOpen: (ChatSummary) -> Unit
+    preferences: ChatPreferences,
+    onOpen: (ChatSummary) -> Unit,
+    onTogglePin: (String) -> Unit,
+    onToggleUnread: (String) -> Unit
 ) {
     Box(modifier = Modifier.fillMaxSize()) {
         when {
@@ -117,7 +140,14 @@ private fun ChatList(
                     }
                 }
                 items(chats, key = { it.id }) { chat ->
-                    ChatRow(chat, onClick = { onOpen(chat) })
+                    ChatRow(
+                        chat = chat,
+                        pinned = chat.matchId in preferences.pinned,
+                        markedUnread = chat.matchId in preferences.markedUnread,
+                        onClick = { onOpen(chat) },
+                        onTogglePin = { onTogglePin(chat.matchId) },
+                        onToggleUnread = { onToggleUnread(chat.matchId) }
+                    )
                     HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
                 }
             }
@@ -126,25 +156,55 @@ private fun ChatList(
 }
 
 @Composable
-private fun ChatRow(chat: ChatSummary, onClick: () -> Unit) {
+private fun ChatRow(
+    chat: ChatSummary,
+    pinned: Boolean,
+    markedUnread: Boolean,
+    onClick: () -> Unit,
+    onTogglePin: () -> Unit,
+    onToggleUnread: () -> Unit
+) {
+    var menuOpen by remember { mutableStateOf(false) }
+    val highlighted = chat.unread > 0 || markedUnread
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick)
+            .combinedClickable(onClick = onClick, onLongClick = { menuOpen = true })
             .padding(horizontal = 20.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Avatar(chat.peerName, 40.dp)
+        Box {
+            Avatar(chat.peerName, 40.dp)
+            DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                DropdownMenuItem(
+                    text = { Text(if (pinned) "Открепить" else "Закрепить") },
+                    onClick = {
+                        menuOpen = false
+                        onTogglePin()
+                    }
+                )
+                DropdownMenuItem(
+                    text = { Text(if (markedUnread) "Снять отметку" else "Отметить как непрочитанное") },
+                    onClick = {
+                        menuOpen = false
+                        onToggleUnread()
+                    }
+                )
+            }
+        }
         Column(modifier = Modifier.padding(start = 12.dp).weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     text = chat.peerName,
                     style = MaterialTheme.typography.titleMedium,
-                    fontWeight = if (chat.unread > 0) FontWeight.Bold else FontWeight.SemiBold,
+                    fontWeight = if (highlighted) FontWeight.Bold else FontWeight.SemiBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f)
                 )
+                if (pinned) {
+                    Text("Закреплён", style = MaterialTheme.typography.labelSmall)
+                }
                 chat.lastMessage?.takeIf { it.sentAt > 0L }?.let { message ->
                     Text(
                         text = clock(message.sentAt),
@@ -176,18 +236,24 @@ private fun ChatRow(chat: ChatSummary, onClick: () -> Unit) {
                 Text(
                     text = chat.lastMessage?.text ?: "Нет сообщений",
                     style = MaterialTheme.typography.bodyMedium,
-                    color = if (chat.unread > 0) {
+                    color = if (highlighted) {
                         MaterialTheme.colorScheme.onSurface
                     } else {
                         MaterialTheme.colorScheme.onSurfaceVariant
                     },
-                    fontWeight = if (chat.unread > 0) FontWeight.SemiBold else FontWeight.Normal,
+                    fontWeight = if (highlighted) FontWeight.SemiBold else FontWeight.Normal,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f)
                 )
                 if (chat.unread > 0) {
                     UnreadBadge(chat.unread)
+                } else if (markedUnread) {
+                    Box(
+                        Modifier.padding(start = 8.dp).size(10.dp)
+                            .background(MaterialTheme.colorScheme.primary, CircleShape)
+                            .semantics { contentDescription = "Отмечено как непрочитанное" }
+                    )
                 } else {
                     chat.lastMessage?.takeIf { it.mine }?.let { message ->
                         ReadMarks(message.isRead, MaterialTheme.colorScheme.onSurface)
