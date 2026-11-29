@@ -119,7 +119,7 @@ private fun ChatList(
     preferences: ChatPreferences,
     onOpen: (ChatSummary) -> Unit,
     onTogglePin: (String) -> Unit,
-    onToggleUnread: (String) -> Unit
+    onToggleUnread: (ChatSummary) -> Unit
 ) {
     Box(modifier = Modifier.fillMaxSize()) {
         when {
@@ -146,7 +146,7 @@ private fun ChatList(
                         markedUnread = chat.matchId in preferences.markedUnread,
                         onClick = { onOpen(chat) },
                         onTogglePin = { onTogglePin(chat.matchId) },
-                        onToggleUnread = { onToggleUnread(chat.matchId) }
+                        onToggleUnread = { onToggleUnread(chat) }
                     )
                     HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
                 }
@@ -184,7 +184,9 @@ private fun ChatRow(
                     }
                 )
                 DropdownMenuItem(
-                    text = { Text(if (markedUnread) "Снять отметку" else "Отметить как непрочитанное") },
+                    text = {
+                        Text(if (highlighted) "Отметить как прочитанное" else "Отметить как непрочитанное")
+                    },
                     onClick = {
                         menuOpen = false
                         onToggleUnread()
@@ -250,7 +252,7 @@ private fun ChatRow(
                     UnreadBadge(chat.unread)
                 } else if (markedUnread) {
                     Box(
-                        Modifier.padding(start = 8.dp).size(10.dp)
+                        Modifier.padding(start = 8.dp).size(16.dp)
                             .background(MaterialTheme.colorScheme.primary, CircleShape)
                             .semantics { contentDescription = "Отмечено как непрочитанное" }
                     )
@@ -432,7 +434,7 @@ private fun UnreadBadge(count: Int) {
     Box(
         modifier = Modifier
             .padding(start = 8.dp)
-            .size(if (label.length > 2) 26.dp else 22.dp)
+            .size(if (label.length > 2) 34.dp else 28.dp)
             .clip(CircleShape)
             .background(mint.color),
         contentAlignment = Alignment.Center
@@ -440,7 +442,7 @@ private fun UnreadBadge(count: Int) {
         Text(
             text = label,
             color = mint.onColor,
-            fontSize = if (label.length > 2) 9.sp else 11.sp,
+            fontSize = if (label.length > 2) 11.sp else 13.sp,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
             maxLines = 1

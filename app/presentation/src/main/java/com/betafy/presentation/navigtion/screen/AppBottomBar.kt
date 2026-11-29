@@ -276,7 +276,7 @@ private fun ChatBadge(count: Int, modifier: Modifier = Modifier) {
     val label = if (count > 99) "99+" else count.toString()
     Box(
         modifier = modifier
-            .size(if (label.length > 2) 22.dp else 18.dp)
+            .size(if (label.length > 2) 32.dp else 26.dp)
             .clip(CircleShape)
             .background(MaterialTheme.colorScheme.error),
         contentAlignment = Alignment.Center
@@ -284,7 +284,7 @@ private fun ChatBadge(count: Int, modifier: Modifier = Modifier) {
         Text(
             text = label,
             color = Color.White,
-            fontSize = if (label.length > 2) 8.sp else 10.sp,
+            fontSize = if (label.length > 2) 10.sp else 12.sp,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
             maxLines = 1

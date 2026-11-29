@@ -21,8 +21,10 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 
 data class IncomingChat(
     val matchId: String,
@@ -45,7 +47,10 @@ data class ChatsUiState(
     val opened: OpenedChat? = null,
     val preferences: ChatPreferences = ChatPreferences()
 ) {
-    val unread: Int get() = chats.sumOf { it.unread }
+    val unread: Int
+        get() = chats.sumOf { chat ->
+            if (chat.unread == 0 && chat.matchId in preferences.markedUnread) 1 else chat.unread
+        }
     val orderedChats: List<ChatSummary>
         get() = chats.sortedByDescending { it.matchId in preferences.pinned }
 }
@@ -119,10 +124,36 @@ class ChatsViewModel @Inject constructor(
         }
     }
 
-    fun toggleUnread(matchId: String) {
-        changePreferences { preferences ->
-            val unread = preferences.markedUnread
-            preferences.copy(markedUnread = if (matchId in unread) unread - matchId else unread + matchId)
+    fun toggleUnread(chat: ChatSummary) {
+        val account = userId
+        if (account.isBlank()) return
+        val markedUnread = chat.matchId in _state.value.preferences.markedUnread
+        if (!markedUnread && chat.unread == 0) {
+            changePreferences { it.copy(markedUnread = it.markedUnread + chat.matchId) }
+            return
+        }
+        if (chat.unread == 0) {
+            changePreferences { it.copy(markedUnread = it.markedUnread - chat.matchId) }
+            return
+        }
+        viewModelScope.launch {
+            try {
+                val messages = withTimeoutOrNull(15_000L) {
+                    observeMessages(chat.id, account).first()
+                } ?: error("Не удалось загрузить сообщения")
+                if (userId != account) return@launch
+                val ids = messages.filter { !it.mine && !it.isRead }.map { it.id }
+                markRead(chat.id, ids).getOrThrow()
+                if (userId == account) {
+                    changePreferences { it.copy(markedUnread = it.markedUnread - chat.matchId) }
+                }
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                if (userId == account) {
+                    _state.update { it.copy(error = "Не удалось отметить чат прочитанным") }
+                }
+            }
         }
     }
 
