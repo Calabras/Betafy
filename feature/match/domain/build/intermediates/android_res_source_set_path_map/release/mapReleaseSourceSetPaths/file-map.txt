@@ -1,9 +1,0 @@
-com.betafy.feature.match.domain-pngs-0 /home/e/AndroidStudioProjects/BetafyApp/feature/match/domain/build/generated/res/pngs/release
-com.betafy.feature.match.domain-updated_navigation_xml-1 /home/e/AndroidStudioProjects/BetafyApp/feature/match/domain/build/generated/updated_navigation_xml/release
-com.betafy.feature.match.domain-mergeReleaseResources-2 /home/e/AndroidStudioProjects/BetafyApp/feature/match/domain/build/intermediates/incremental/release/mergeReleaseResources/merged.dir
-com.betafy.feature.match.domain-mergeReleaseResources-3 /home/e/AndroidStudioProjects/BetafyApp/feature/match/domain/build/intermediates/incremental/release/mergeReleaseResources/stripped.dir
-com.betafy.feature.match.domain-release-4 /home/e/AndroidStudioProjects/BetafyApp/feature/match/domain/build/intermediates/merged_res/release/mergeReleaseResources
-com.betafy.feature.match.domain-release-5 /home/e/AndroidStudioProjects/BetafyApp/feature/match/domain/build/intermediates/packaged_res/release/packageReleaseResources
-com.betafy.feature.match.domain-main-6 /home/e/AndroidStudioProjects/BetafyApp/feature/match/domain/src/main/res
-com.betafy.feature.match.domain-release-7 /home/e/AndroidStudioProjects/BetafyApp/feature/match/domain/src/release/res
-gradleHome-0 /home/e/.gradle

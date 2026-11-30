@@ -1,0 +1,9 @@
+com.betafy.feature.chats.domain-pngs-0 /home/e/AndroidStudioProjects/BetafyApp/feature/chats/domain/build/generated/res/pngs/debug
+com.betafy.feature.chats.domain-updated_navigation_xml-1 /home/e/AndroidStudioProjects/BetafyApp/feature/chats/domain/build/generated/updated_navigation_xml/debug
+com.betafy.feature.chats.domain-mergeDebugResources-2 /home/e/AndroidStudioProjects/BetafyApp/feature/chats/domain/build/intermediates/incremental/debug/mergeDebugResources/merged.dir
+com.betafy.feature.chats.domain-mergeDebugResources-3 /home/e/AndroidStudioProjects/BetafyApp/feature/chats/domain/build/intermediates/incremental/debug/mergeDebugResources/stripped.dir
+com.betafy.feature.chats.domain-debug-4 /home/e/AndroidStudioProjects/BetafyApp/feature/chats/domain/build/intermediates/merged_res/debug/mergeDebugResources
+com.betafy.feature.chats.domain-debug-5 /home/e/AndroidStudioProjects/BetafyApp/feature/chats/domain/build/intermediates/packaged_res/debug/packageDebugResources
+com.betafy.feature.chats.domain-debug-6 /home/e/AndroidStudioProjects/BetafyApp/feature/chats/domain/src/debug/res
+com.betafy.feature.chats.domain-main-7 /home/e/AndroidStudioProjects/BetafyApp/feature/chats/domain/src/main/res
+gradleHome-0 /home/e/.gradle

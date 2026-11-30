@@ -26,6 +26,8 @@ import com.betafy.feature.notification.presentation.NotificationKinds
 import com.betafy.feature.profile.presentation.MyProfileRoute
 import com.betafy.feature.profile.presentation.ProfileKind
 import com.betafy.feature.profile.presentation.ProfileRoutes
+import com.betafy.feature.profile.presentation.WorkRoutes
+import com.betafy.feature.profile.presentation.addWork.AddWorkRoute
 import com.betafy.feature.profile.presentation.profileEdit.ProfileEditRoute
 import com.betafy.feature.splash.presentation.SplashScreen
 import com.betafy.presentation.navigation.screen.NavigationScreen
@@ -181,7 +183,8 @@ fun AppNavigation() {
                         onCreateReader = { navController.navigate(ProfileRoutes.create(ProfileKind.READER)) },
                         onCreateWriter = { navController.navigate(ProfileRoutes.create(ProfileKind.WRITER)) },
                         onOpenReaderSettings = { navController.navigate(ProfileRoutes.edit(ProfileKind.READER)) },
-                        onOpenWriterSettings = { navController.navigate(ProfileRoutes.edit(ProfileKind.WRITER)) }
+                        onOpenWriterSettings = { navController.navigate(ProfileRoutes.edit(ProfileKind.WRITER)) },
+                        onAddWork = { navController.navigate(WorkRoutes.ADD) }
                     )
                 },
                 matchContent = {
@@ -221,6 +224,13 @@ fun AppNavigation() {
                     inbox.record(session.currentUserId().orEmpty(), NotificationKinds.PROFILE, message)
                     navController.popBackStack()
                 }
+            )
+        }
+
+        composable(WorkRoutes.ADD) {
+            AddWorkRoute(
+                onBack = { navController.popBackStack() },
+                onDone = { navController.popBackStack() }
             )
         }
     }

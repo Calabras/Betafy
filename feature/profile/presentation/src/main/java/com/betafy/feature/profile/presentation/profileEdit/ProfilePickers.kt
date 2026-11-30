@@ -60,7 +60,8 @@ import com.betafy.feature.profile.domain.model.Genre
 fun GenresCard(
     genres: List<Genre>,
     selectedIds: Set<String>,
-    onToggle: (String) -> Unit
+    onToggle: (String) -> Unit,
+    subtitle: String = "Какие жанры вы читаете"
 ) {
     val blush = MaterialTheme.extendedColors.blush
     var sheetOpen by remember { mutableStateOf(false) }
@@ -68,7 +69,7 @@ fun GenresCard(
 
     PickerCard(
         title = "Жанры",
-        subtitle = "Какие жанры вы читаете",
+        subtitle = subtitle,
         counter = selected.size
     ) {
         if (genres.isEmpty()) {

@@ -1,9 +1,0 @@
-com.betafy.feature.chats.presentation-pngs-0 /home/e/AndroidStudioProjects/BetafyApp/feature/chats/presentation/build/generated/res/pngs/release
-com.betafy.feature.chats.presentation-updated_navigation_xml-1 /home/e/AndroidStudioProjects/BetafyApp/feature/chats/presentation/build/generated/updated_navigation_xml/release
-com.betafy.feature.chats.presentation-mergeReleaseResources-2 /home/e/AndroidStudioProjects/BetafyApp/feature/chats/presentation/build/intermediates/incremental/release/mergeReleaseResources/merged.dir
-com.betafy.feature.chats.presentation-mergeReleaseResources-3 /home/e/AndroidStudioProjects/BetafyApp/feature/chats/presentation/build/intermediates/incremental/release/mergeReleaseResources/stripped.dir
-com.betafy.feature.chats.presentation-release-4 /home/e/AndroidStudioProjects/BetafyApp/feature/chats/presentation/build/intermediates/merged_res/release/mergeReleaseResources
-com.betafy.feature.chats.presentation-release-5 /home/e/AndroidStudioProjects/BetafyApp/feature/chats/presentation/build/intermediates/packaged_res/release/packageReleaseResources
-com.betafy.feature.chats.presentation-main-6 /home/e/AndroidStudioProjects/BetafyApp/feature/chats/presentation/src/main/res
-com.betafy.feature.chats.presentation-release-7 /home/e/AndroidStudioProjects/BetafyApp/feature/chats/presentation/src/release/res
-gradleHome-0 /home/e/.gradle

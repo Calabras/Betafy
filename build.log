@@ -1,0 +1,698 @@
+Calculating task graph as no cached configuration is available for tasks: :app:assembleDebug
+> Task :app:presentation:preBuild UP-TO-DATE
+> Task :app:preBuild UP-TO-DATE
+> Task :app:presentation:preDebugBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :core:common:preBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :core:common:preDebugBuild UP-TO-DATE
+> Task :core:common:processDebugNavigationResources
+> Task :app:generateDebugResources
+> Task :core:database:preBuild UP-TO-DATE
+> Task :core:network:preBuild UP-TO-DATE
+> Task :app:presentation:processDebugNavigationResources
+> Task :core:database:preDebugBuild UP-TO-DATE
+> Task :core:network:preDebugBuild UP-TO-DATE
+> Task :core:ui-kit:preBuild UP-TO-DATE
+> Task :core:ui-kit:preDebugBuild UP-TO-DATE
+> Task :app:processDebugGoogleServices
+> Task :core:network:processDebugNavigationResources
+> Task :feature:auth:data:preBuild UP-TO-DATE
+> Task :feature:auth:data:preDebugBuild UP-TO-DATE
+> Task :core:database:processDebugNavigationResources
+> Task :feature:auth:di:preBuild UP-TO-DATE
+> Task :feature:auth:di:preDebugBuild UP-TO-DATE
+> Task :feature:auth:data:processDebugNavigationResources
+> Task :core:ui-kit:processDebugNavigationResources
+> Task :feature:auth:domain:preBuild UP-TO-DATE
+> Task :feature:auth:presentation:preBuild UP-TO-DATE
+> Task :feature:auth:domain:preDebugBuild UP-TO-DATE
+> Task :feature:auth:presentation:preDebugBuild UP-TO-DATE
+> Task :feature:auth:di:processDebugNavigationResources
+> Task :feature:chats:data:preBuild UP-TO-DATE
+> Task :feature:chats:data:preDebugBuild UP-TO-DATE
+> Task :feature:auth:presentation:processDebugNavigationResources
+> Task :feature:chats:di:preBuild UP-TO-DATE
+> Task :feature:chats:di:preDebugBuild UP-TO-DATE
+> Task :feature:auth:domain:processDebugNavigationResources
+> Task :feature:chats:domain:preBuild UP-TO-DATE
+> Task :feature:chats:domain:preDebugBuild UP-TO-DATE
+> Task :feature:chats:data:processDebugNavigationResources
+> Task :feature:chats:presentation:preBuild UP-TO-DATE
+> Task :feature:chats:presentation:preDebugBuild UP-TO-DATE
+> Task :feature:chats:di:processDebugNavigationResources
+> Task :feature:match:data:preBuild UP-TO-DATE
+> Task :feature:chats:domain:processDebugNavigationResources
+> Task :feature:match:data:preDebugBuild UP-TO-DATE
+> Task :feature:match:di:preBuild UP-TO-DATE
+> Task :feature:match:di:preDebugBuild UP-TO-DATE
+> Task :feature:chats:presentation:processDebugNavigationResources
+> Task :feature:match:domain:preBuild UP-TO-DATE
+> Task :feature:match:domain:preDebugBuild UP-TO-DATE
+> Task :feature:match:data:processDebugNavigationResources
+> Task :feature:match:presentation:preBuild UP-TO-DATE
+> Task :feature:match:di:processDebugNavigationResources
+> Task :feature:notification:data:preBuild UP-TO-DATE
+> Task :feature:match:domain:processDebugNavigationResources
+> Task :feature:notification:di:preBuild UP-TO-DATE
+> Task :feature:match:presentation:preDebugBuild UP-TO-DATE
+> Task :feature:notification:data:preDebugBuild UP-TO-DATE
+> Task :feature:notification:di:preDebugBuild UP-TO-DATE
+> Task :feature:notification:data:processDebugNavigationResources
+> Task :feature:notification:domain:preBuild UP-TO-DATE
+> Task :feature:match:presentation:processDebugNavigationResources
+> Task :feature:notification:presentation:preBuild UP-TO-DATE
+> Task :feature:notification:di:processDebugNavigationResources
+> Task :feature:profile:data:preBuild UP-TO-DATE
+> Task :feature:notification:domain:preDebugBuild UP-TO-DATE
+> Task :feature:notification:presentation:preDebugBuild UP-TO-DATE
+> Task :feature:profile:data:preDebugBuild UP-TO-DATE
+> Task :feature:notification:domain:processDebugNavigationResources
+> Task :feature:profile:data:processDebugNavigationResources
+> Task :feature:profile:domain:preBuild UP-TO-DATE
+> Task :feature:profile:di:preBuild UP-TO-DATE
+> Task :feature:notification:presentation:processDebugNavigationResources
+> Task :feature:profile:presentation:preBuild UP-TO-DATE
+> Task :feature:profile:domain:preDebugBuild UP-TO-DATE
+> Task :feature:profile:di:preDebugBuild UP-TO-DATE
+> Task :feature:profile:presentation:preDebugBuild UP-TO-DATE
+> Task :feature:profile:domain:processDebugNavigationResources
+> Task :feature:splash:presentation:preBuild UP-TO-DATE
+> Task :feature:profile:di:processDebugNavigationResources
+> Task :feature:profile:presentation:processDebugNavigationResources
+> Task :feature:splash:presentation:preDebugBuild UP-TO-DATE
+> Task :feature:splash:presentation:processDebugNavigationResources
+> Task :app:presentation:generateDebugResources
+> Task :core:ui-kit:generateDebugResources
+> Task :app:presentation:packageDebugResources
+> Task :app:packageDebugResources
+> Task :core:ui-kit:javaPreCompileDebug
+> Task :app:presentation:javaPreCompileDebug
+> Task :feature:auth:data:generateDebugResources
+> Task :core:ui-kit:packageDebugResources
+> Task :feature:auth:data:packageDebugResources
+> Task :app:presentation:parseDebugLocalResources
+> Task :core:ui-kit:parseDebugLocalResources
+> Task :feature:auth:data:parseDebugLocalResources
+> Task :app:presentation:generateDebugRFile
+> Task :core:ui-kit:generateDebugRFile
+> Task :feature:auth:domain:generateDebugResources
+> Task :feature:auth:data:generateDebugRFile
+> Task :feature:auth:domain:javaPreCompileDebug
+> Task :feature:auth:data:javaPreCompileDebug
+> Task :feature:auth:domain:packageDebugResources
+> Task :app:processDebugNavigationResources
+> Task :feature:auth:di:generateDebugResources
+> Task :feature:auth:domain:parseDebugLocalResources
+> Task :feature:auth:di:packageDebugResources
+> Task :feature:auth:domain:generateDebugRFile
+> Task :feature:auth:di:parseDebugLocalResources
+> Task :feature:auth:di:generateDebugRFile
+> Task :app:parseDebugLocalResources
+> Task :feature:auth:di:javaPreCompileDebug
+> Task :app:generateDebugRFile
+> Task :feature:auth:presentation:javaPreCompileDebug
+> Task :feature:auth:presentation:generateDebugResources
+> Task :core:database:generateDebugResources
+> Task :feature:auth:presentation:packageDebugResources
+> Task :core:database:packageDebugResources
+> Task :feature:auth:presentation:parseDebugLocalResources
+> Task :core:database:parseDebugLocalResources
+> Task :feature:auth:presentation:generateDebugRFile
+> Task :core:database:generateDebugRFile
+> Task :core:database:javaPreCompileDebug
+> Task :core:database:compileDebugKotlin NO-SOURCE
+> Task :core:network:generateDebugResources
+> Task :core:database:compileDebugJavaWithJavac NO-SOURCE
+> Task :core:network:packageDebugResources
+> Task :core:database:bundleLibCompileToJarDebug
+> Task :core:network:parseDebugLocalResources
+> Task :core:network:javaPreCompileDebug
+> Task :core:network:generateDebugRFile
+> Task :feature:chats:data:generateDebugResources
+> Task :core:network:compileDebugKotlin NO-SOURCE
+> Task :core:network:compileDebugJavaWithJavac NO-SOURCE
+> Task :feature:chats:data:packageDebugResources
+> Task :core:network:bundleLibCompileToJarDebug
+> Task :feature:chats:domain:generateDebugResources
+> Task :feature:chats:data:parseDebugLocalResources
+> Task :feature:chats:domain:packageDebugResources
+> Task :feature:chats:data:generateDebugRFile
+> Task :feature:chats:domain:parseDebugLocalResources
+> Task :feature:chats:domain:javaPreCompileDebug
+> Task :feature:chats:data:javaPreCompileDebug
+> Task :feature:chats:domain:generateDebugRFile
+> Task :feature:chats:di:generateDebugResources
+> Task :feature:chats:di:packageDebugResources
+> Task :feature:chats:di:parseDebugLocalResources
+> Task :feature:chats:di:generateDebugRFile
+> Task :feature:chats:di:javaPreCompileDebug
+> Task :feature:chats:presentation:generateDebugResources
+> Task :feature:chats:presentation:packageDebugResources
+> Task :feature:chats:presentation:parseDebugLocalResources
+> Task :feature:chats:presentation:generateDebugRFile
+> Task :feature:chats:presentation:javaPreCompileDebug
+> Task :feature:match:data:generateDebugResources
+> Task :feature:match:data:packageDebugResources
+> Task :feature:match:data:parseDebugLocalResources
+> Task :feature:match:data:generateDebugRFile
+> Task :feature:match:domain:generateDebugResources
+> Task :feature:match:domain:packageDebugResources
+> Task :feature:match:domain:parseDebugLocalResources
+> Task :feature:match:domain:generateDebugRFile
+> Task :core:ui-kit:compileDebugKotlin
+> Task :feature:auth:domain:compileDebugKotlin
+> Task :feature:chats:domain:compileDebugKotlin
+> Task :feature:auth:domain:compileDebugJavaWithJavac NO-SOURCE
+> Task :feature:chats:domain:compileDebugJavaWithJavac NO-SOURCE
+> Task :feature:auth:domain:bundleLibCompileToJarDebug
+> Task :feature:chats:domain:bundleLibCompileToJarDebug
+> Task :feature:match:domain:compileDebugKotlin
+> Task :feature:match:domain:javaPreCompileDebug
+> Task :feature:match:domain:compileDebugJavaWithJavac NO-SOURCE
+> Task :feature:match:domain:bundleLibCompileToJarDebug
+> Task :feature:auth:data:compileDebugKotlin
+> Task :feature:auth:data:compileDebugJavaWithJavac NO-SOURCE
+> Task :feature:auth:data:bundleLibCompileToJarDebug
+> Task :core:ui-kit:compileDebugJavaWithJavac NO-SOURCE
+> Task :core:ui-kit:bundleLibCompileToJarDebug
+> Task :feature:chats:data:compileDebugKotlin
+> Task :feature:match:data:compileDebugKotlin
+> Task :feature:chats:data:compileDebugJavaWithJavac NO-SOURCE
+> Task :feature:chats:data:bundleLibCompileToJarDebug
+> Task :app:presentation:compileDebugKotlin
+> Task :app:presentation:compileDebugJavaWithJavac NO-SOURCE
+> Task :app:presentation:bundleLibCompileToJarDebug
+> Task :feature:auth:di:kspDebugKotlin
+> Task :feature:chats:di:kspDebugKotlin
+> Task :feature:auth:presentation:kspDebugKotlin
+> Task :feature:chats:di:compileDebugKotlin
+> Task :feature:auth:di:compileDebugKotlin
+> Task :feature:chats:presentation:kspDebugKotlin
+> Task :feature:chats:di:compileDebugJavaWithJavac
+> Task :feature:auth:di:compileDebugJavaWithJavac
+> Task :feature:chats:di:bundleLibCompileToJarDebug
+> Task :feature:auth:di:bundleLibCompileToJarDebug
+> Task :feature:match:data:javaPreCompileDebug
+> Task :feature:match:di:generateDebugResources
+> Task :feature:match:data:compileDebugJavaWithJavac NO-SOURCE
+> Task :feature:match:data:bundleLibCompileToJarDebug
+> Task :feature:match:di:javaPreCompileDebug
+> Task :feature:match:di:packageDebugResources
+> Task :feature:match:presentation:generateDebugResources
+> Task :feature:match:di:parseDebugLocalResources
+> Task :feature:match:di:generateDebugRFile
+> Task :feature:match:presentation:packageDebugResources
+> Task :feature:match:presentation:parseDebugLocalResources
+> Task :feature:match:presentation:generateDebugRFile
+
+> Task :feature:auth:presentation:compileDebugKotlin
+w: file:///home/e/AndroidStudioProjects/BetafyApp/feature/auth/presentation/src/main/java/com/betafy/feature/auth/presentation/LoginScreen.kt:43:32 'fun <reified VM : ViewModel> hiltViewModel(viewModelStoreOwner: ViewModelStoreOwner = ..., key: String? = ...): VM' is deprecated. Moved to package: androidx.hilt.lifecycle.viewmodel.compose.
+w: file:///home/e/AndroidStudioProjects/BetafyApp/feature/auth/presentation/src/main/java/com/betafy/feature/auth/presentation/RegisterScreen.kt:44:32 'fun <reified VM : ViewModel> hiltViewModel(viewModelStoreOwner: ViewModelStoreOwner = ..., key: String? = ...): VM' is deprecated. Moved to package: androidx.hilt.lifecycle.viewmodel.compose.
+
+> Task :feature:match:di:kspDebugKotlin
+> Task :feature:match:di:compileDebugKotlin
+> Task :feature:match:presentation:kspDebugKotlin
+> Task :feature:match:di:compileDebugJavaWithJavac
+> Task :feature:match:di:bundleLibCompileToJarDebug
+> Task :feature:match:presentation:javaPreCompileDebug
+> Task :feature:notification:data:generateDebugResources
+> Task :feature:notification:data:packageDebugResources
+> Task :feature:notification:data:parseDebugLocalResources
+> Task :feature:notification:data:generateDebugRFile
+> Task :feature:auth:presentation:compileDebugJavaWithJavac
+> Task :feature:notification:domain:generateDebugResources
+> Task :feature:auth:presentation:bundleLibCompileToJarDebug
+> Task :feature:notification:domain:javaPreCompileDebug
+> Task :feature:notification:data:javaPreCompileDebug
+> Task :feature:notification:domain:packageDebugResources
+> Task :feature:notification:di:generateDebugResources
+> Task :feature:notification:domain:parseDebugLocalResources
+> Task :feature:notification:domain:generateDebugRFile
+> Task :feature:notification:di:packageDebugResources
+> Task :feature:notification:di:parseDebugLocalResources
+> Task :feature:notification:di:generateDebugRFile
+> Task :core:common:generateDebugResources
+> Task :core:common:packageDebugResources
+> Task :core:common:parseDebugLocalResources
+> Task :core:common:generateDebugRFile
+> Task :feature:chats:presentation:compileDebugKotlin
+> Task :feature:chats:presentation:compileDebugJavaWithJavac
+> Task :feature:chats:presentation:bundleLibCompileToJarDebug
+> Task :core:common:javaPreCompileDebug
+> Task :feature:notification:presentation:generateDebugResources
+> Task :feature:notification:presentation:packageDebugResources
+> Task :feature:notification:presentation:parseDebugLocalResources
+> Task :feature:notification:presentation:generateDebugRFile
+> Task :feature:notification:presentation:javaPreCompileDebug
+> Task :feature:notification:di:javaPreCompileDebug
+> Task :feature:profile:data:generateDebugResources
+> Task :feature:profile:data:packageDebugResources
+> Task :feature:profile:data:parseDebugLocalResources
+> Task :feature:profile:data:generateDebugRFile
+> Task :feature:auth:data:bundleLibRuntimeToJarDebug
+> Task :feature:auth:domain:bundleLibRuntimeToJarDebug
+> Task :feature:profile:domain:generateDebugResources
+> Task :feature:profile:domain:packageDebugResources
+> Task :feature:profile:domain:parseDebugLocalResources
+> Task :feature:profile:domain:generateDebugRFile
+> Task :core:common:compileDebugKotlin
+> Task :core:common:compileDebugJavaWithJavac NO-SOURCE
+> Task :core:common:bundleLibCompileToJarDebug
+> Task :feature:profile:domain:javaPreCompileDebug
+> Task :feature:profile:data:javaPreCompileDebug
+> Task :feature:profile:di:generateDebugResources
+> Task :feature:profile:di:packageDebugResources
+> Task :feature:profile:di:parseDebugLocalResources
+> Task :feature:profile:di:generateDebugRFile
+> Task :feature:profile:di:javaPreCompileDebug
+> Task :feature:profile:presentation:generateDebugResources
+> Task :feature:profile:presentation:packageDebugResources
+> Task :feature:profile:presentation:parseDebugLocalResources
+> Task :feature:profile:presentation:generateDebugRFile
+> Task :feature:profile:presentation:javaPreCompileDebug
+> Task :feature:splash:presentation:generateDebugResources
+> Task :feature:splash:presentation:packageDebugResources
+> Task :feature:splash:presentation:parseDebugLocalResources
+> Task :feature:splash:presentation:generateDebugRFile
+> Task :feature:notification:domain:compileDebugKotlin
+> Task :feature:notification:domain:compileDebugJavaWithJavac NO-SOURCE
+> Task :feature:notification:domain:bundleLibCompileToJarDebug
+> Task :feature:profile:domain:compileDebugKotlin
+> Task :feature:match:presentation:compileDebugKotlin
+> Task :feature:notification:data:compileDebugKotlin
+> Task :feature:notification:data:compileDebugJavaWithJavac NO-SOURCE
+> Task :feature:notification:data:bundleLibCompileToJarDebug
+> Task :feature:profile:domain:compileDebugJavaWithJavac NO-SOURCE
+> Task :feature:profile:domain:bundleLibCompileToJarDebug
+> Task :feature:match:presentation:compileDebugJavaWithJavac
+> Task :feature:match:presentation:bundleLibCompileToJarDebug
+> Task :feature:profile:domain:bundleLibRuntimeToJarDebug
+> Task :feature:splash:presentation:compileDebugKotlin
+> Task :feature:splash:presentation:javaPreCompileDebug
+> Task :feature:splash:presentation:compileDebugJavaWithJavac NO-SOURCE
+> Task :feature:splash:presentation:bundleLibCompileToJarDebug
+> Task :app:javaPreCompileDebug
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:presentation:generateDebugAssets UP-TO-DATE
+> Task :app:presentation:mergeDebugAssets
+> Task :core:common:generateDebugAssets UP-TO-DATE
+> Task :core:common:mergeDebugAssets
+> Task :core:database:generateDebugAssets UP-TO-DATE
+> Task :core:database:mergeDebugAssets
+> Task :core:network:generateDebugAssets UP-TO-DATE
+> Task :core:network:mergeDebugAssets
+> Task :core:ui-kit:generateDebugAssets UP-TO-DATE
+> Task :core:ui-kit:mergeDebugAssets
+> Task :feature:auth:data:generateDebugAssets UP-TO-DATE
+> Task :feature:auth:data:mergeDebugAssets
+> Task :feature:auth:di:generateDebugAssets UP-TO-DATE
+> Task :feature:auth:di:mergeDebugAssets
+> Task :feature:auth:domain:generateDebugAssets UP-TO-DATE
+> Task :feature:auth:domain:mergeDebugAssets
+> Task :feature:auth:presentation:generateDebugAssets UP-TO-DATE
+> Task :feature:auth:presentation:mergeDebugAssets
+> Task :feature:chats:data:generateDebugAssets UP-TO-DATE
+> Task :feature:chats:data:mergeDebugAssets
+> Task :feature:chats:di:generateDebugAssets UP-TO-DATE
+> Task :feature:chats:di:mergeDebugAssets
+> Task :feature:chats:domain:generateDebugAssets UP-TO-DATE
+> Task :feature:chats:domain:mergeDebugAssets
+> Task :feature:chats:presentation:generateDebugAssets UP-TO-DATE
+> Task :feature:chats:presentation:mergeDebugAssets
+> Task :feature:match:data:generateDebugAssets UP-TO-DATE
+> Task :feature:match:data:mergeDebugAssets
+> Task :feature:match:di:generateDebugAssets UP-TO-DATE
+> Task :feature:match:di:mergeDebugAssets
+> Task :feature:match:domain:generateDebugAssets UP-TO-DATE
+> Task :feature:match:domain:mergeDebugAssets
+> Task :feature:match:presentation:generateDebugAssets UP-TO-DATE
+> Task :feature:match:presentation:mergeDebugAssets
+> Task :feature:notification:data:generateDebugAssets UP-TO-DATE
+> Task :feature:notification:data:mergeDebugAssets
+> Task :feature:notification:di:generateDebugAssets UP-TO-DATE
+> Task :feature:notification:di:mergeDebugAssets
+> Task :feature:notification:domain:generateDebugAssets UP-TO-DATE
+> Task :feature:notification:domain:mergeDebugAssets
+> Task :feature:notification:presentation:generateDebugAssets UP-TO-DATE
+> Task :feature:notification:presentation:mergeDebugAssets
+> Task :feature:profile:data:generateDebugAssets UP-TO-DATE
+> Task :feature:profile:data:mergeDebugAssets
+> Task :feature:profile:di:generateDebugAssets UP-TO-DATE
+> Task :feature:profile:di:mergeDebugAssets
+> Task :feature:profile:domain:generateDebugAssets UP-TO-DATE
+> Task :feature:profile:domain:mergeDebugAssets
+> Task :feature:profile:presentation:generateDebugAssets UP-TO-DATE
+> Task :feature:profile:presentation:mergeDebugAssets
+> Task :feature:splash:presentation:generateDebugAssets UP-TO-DATE
+> Task :feature:splash:presentation:mergeDebugAssets
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets
+> Task :feature:notification:presentation:kspDebugKotlin
+> Task :feature:profile:data:kspDebugKotlin
+> Task :feature:profile:presentation:kspDebugKotlin
+> Task :app:generateDebugGlobalSynthetics
+> Task :app:presentation:processDebugJavaRes
+> Task :core:common:processDebugJavaRes
+> Task :core:database:processDebugJavaRes NO-SOURCE
+> Task :core:network:processDebugJavaRes NO-SOURCE
+> Task :core:ui-kit:processDebugJavaRes
+> Task :feature:auth:data:processDebugJavaRes
+> Task :feature:auth:di:processDebugJavaRes
+> Task :feature:auth:domain:processDebugJavaRes
+> Task :feature:auth:presentation:processDebugJavaRes
+> Task :feature:chats:data:processDebugJavaRes
+> Task :feature:chats:di:processDebugJavaRes
+> Task :feature:chats:domain:processDebugJavaRes
+> Task :feature:chats:presentation:processDebugJavaRes
+> Task :feature:match:data:processDebugJavaRes
+> Task :feature:match:di:processDebugJavaRes
+> Task :feature:match:domain:processDebugJavaRes
+> Task :feature:match:presentation:processDebugJavaRes
+> Task :feature:notification:data:processDebugJavaRes
+> Task :feature:notification:domain:processDebugJavaRes
+> Task :feature:profile:domain:processDebugJavaRes
+> Task :feature:splash:presentation:processDebugJavaRes
+> Task :app:checkDebugDuplicateClasses
+> Task :app:desugarDebugFileDependencies
+> Task :feature:notification:presentation:compileDebugKotlin
+> Task :feature:notification:presentation:compileDebugJavaWithJavac
+> Task :feature:notification:presentation:bundleLibCompileToJarDebug
+> Task :feature:profile:data:compileDebugKotlin
+> Task :feature:profile:data:compileDebugJavaWithJavac
+> Task :feature:profile:data:transformDebugClassesWithAsm
+> Task :feature:profile:data:bundleLibCompileToJarDebug
+> Task :feature:profile:presentation:compileDebugKotlin
+> Task :feature:notification:di:kspDebugKotlin
+> Task :feature:profile:di:kspDebugKotlin
+> Task :feature:notification:di:compileDebugKotlin
+> Task :feature:profile:di:compileDebugKotlin
+> Task :feature:notification:di:compileDebugJavaWithJavac
+> Task :feature:notification:di:bundleLibCompileToJarDebug
+> Task :app:mergeExtDexDebug
+> Task :feature:notification:di:processDebugJavaRes
+> Task :feature:notification:presentation:processDebugJavaRes
+> Task :feature:profile:data:processDebugJavaRes
+> Task :feature:profile:di:processDebugJavaRes
+> Task :feature:auth:presentation:bundleLibRuntimeToDirDebug
+> Task :feature:profile:di:compileDebugJavaWithJavac
+> Task :feature:profile:di:bundleLibCompileToJarDebug
+> Task :feature:splash:presentation:bundleLibRuntimeToDirDebug
+> Task :feature:profile:presentation:processDebugJavaRes
+> Task :feature:auth:di:bundleLibRuntimeToDirDebug
+> Task :feature:profile:di:bundleLibRuntimeToDirDebug
+> Task :feature:profile:presentation:compileDebugJavaWithJavac
+> Task :feature:profile:presentation:bundleLibCompileToJarDebug
+> Task :feature:profile:data:bundleLibRuntimeToDirDebug
+> Task :feature:auth:data:bundleLibRuntimeToDirDebug
+> Task :feature:auth:domain:bundleLibRuntimeToDirDebug
+> Task :feature:profile:presentation:bundleLibRuntimeToDirDebug
+> Task :feature:match:presentation:bundleLibRuntimeToDirDebug
+> Task :feature:match:di:bundleLibRuntimeToDirDebug
+> Task :feature:notification:di:bundleLibRuntimeToDirDebug
+> Task :feature:notification:presentation:bundleLibRuntimeToDirDebug
+> Task :feature:chats:presentation:bundleLibRuntimeToDirDebug
+> Task :app:kspDebugKotlin
+> Task :feature:chats:di:bundleLibRuntimeToDirDebug
+> Task :app:presentation:bundleLibRuntimeToDirDebug
+> Task :core:ui-kit:bundleLibRuntimeToDirDebug
+> Task :feature:profile:domain:bundleLibRuntimeToDirDebug
+> Task :feature:match:data:bundleLibRuntimeToDirDebug
+> Task :feature:match:domain:bundleLibRuntimeToDirDebug
+> Task :feature:notification:data:bundleLibRuntimeToDirDebug
+> Task :feature:notification:domain:bundleLibRuntimeToDirDebug
+> Task :core:common:bundleLibRuntimeToDirDebug
+> Task :feature:chats:data:bundleLibRuntimeToDirDebug
+> Task :feature:chats:domain:bundleLibRuntimeToDirDebug
+> Task :core:network:bundleLibRuntimeToDirDebug
+> Task :core:database:bundleLibRuntimeToDirDebug
+> Task :feature:auth:presentation:bundleLibRuntimeToJarDebug
+> Task :feature:splash:presentation:bundleLibRuntimeToJarDebug
+> Task :feature:auth:di:bundleLibRuntimeToJarDebug
+> Task :feature:profile:di:bundleLibRuntimeToJarDebug
+> Task :feature:profile:data:bundleLibRuntimeToJarDebug
+> Task :feature:profile:presentation:bundleLibRuntimeToJarDebug
+> Task :app:compileDebugKotlin
+> Task :feature:match:presentation:bundleLibRuntimeToJarDebug
+> Task :app:processDebugJavaRes
+> Task :app:mergeLibDexDebug
+> Task :feature:match:di:bundleLibRuntimeToJarDebug
+> Task :feature:notification:di:bundleLibRuntimeToJarDebug
+> Task :feature:notification:presentation:bundleLibRuntimeToJarDebug
+> Task :feature:chats:presentation:bundleLibRuntimeToJarDebug
+> Task :feature:chats:di:bundleLibRuntimeToJarDebug
+> Task :app:presentation:bundleLibRuntimeToJarDebug
+> Task :core:ui-kit:bundleLibRuntimeToJarDebug
+> Task :feature:match:data:bundleLibRuntimeToJarDebug
+> Task :feature:match:domain:bundleLibRuntimeToJarDebug
+> Task :feature:notification:data:bundleLibRuntimeToJarDebug
+> Task :feature:notification:domain:bundleLibRuntimeToJarDebug
+> Task :core:common:bundleLibRuntimeToJarDebug
+> Task :feature:chats:data:bundleLibRuntimeToJarDebug
+> Task :feature:chats:domain:bundleLibRuntimeToJarDebug
+> Task :core:network:bundleLibRuntimeToJarDebug
+> Task :core:database:bundleLibRuntimeToJarDebug
+> Task :app:presentation:writeDebugAarMetadata
+> Task :core:common:writeDebugAarMetadata
+> Task :core:database:writeDebugAarMetadata
+> Task :core:network:writeDebugAarMetadata
+> Task :core:ui-kit:writeDebugAarMetadata
+> Task :feature:auth:data:writeDebugAarMetadata
+> Task :feature:auth:di:writeDebugAarMetadata
+> Task :feature:auth:domain:writeDebugAarMetadata
+> Task :feature:auth:presentation:writeDebugAarMetadata
+> Task :feature:chats:data:writeDebugAarMetadata
+> Task :feature:chats:di:writeDebugAarMetadata
+> Task :feature:chats:domain:writeDebugAarMetadata
+> Task :feature:chats:presentation:writeDebugAarMetadata
+> Task :feature:match:data:writeDebugAarMetadata
+> Task :feature:match:di:writeDebugAarMetadata
+> Task :feature:match:domain:writeDebugAarMetadata
+> Task :feature:match:presentation:writeDebugAarMetadata
+> Task :feature:notification:data:writeDebugAarMetadata
+> Task :feature:notification:di:writeDebugAarMetadata
+> Task :feature:notification:domain:writeDebugAarMetadata
+> Task :feature:notification:presentation:writeDebugAarMetadata
+> Task :feature:profile:data:writeDebugAarMetadata
+> Task :feature:profile:di:writeDebugAarMetadata
+> Task :feature:profile:domain:writeDebugAarMetadata
+> Task :feature:profile:presentation:writeDebugAarMetadata
+> Task :feature:splash:presentation:writeDebugAarMetadata
+> Task :app:compileDebugJavaWithJavac
+> Task :app:hiltSyncDebug
+> Task :app:checkDebugAarMetadata
+> Task :app:mapDebugSourceSetPaths
+> Task :app:compileDebugNavigationResources
+> Task :app:hiltAggregateDepsDebug
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :app:presentation:extractDeepLinksDebug
+> Task :app:presentation:processDebugManifest
+> Task :core:common:extractDeepLinksDebug
+> Task :core:common:processDebugManifest
+> Task :core:database:extractDeepLinksDebug
+> Task :core:database:processDebugManifest
+> Task :core:network:extractDeepLinksDebug
+> Task :core:network:processDebugManifest
+> Task :core:ui-kit:extractDeepLinksDebug
+> Task :core:ui-kit:processDebugManifest
+> Task :feature:auth:data:extractDeepLinksDebug
+> Task :feature:auth:data:processDebugManifest
+> Task :feature:auth:di:extractDeepLinksDebug
+> Task :feature:auth:di:processDebugManifest
+> Task :feature:auth:domain:extractDeepLinksDebug
+> Task :feature:auth:domain:processDebugManifest
+> Task :feature:auth:presentation:extractDeepLinksDebug
+> Task :feature:auth:presentation:processDebugManifest
+> Task :feature:chats:data:extractDeepLinksDebug
+> Task :feature:chats:data:processDebugManifest
+> Task :feature:chats:di:extractDeepLinksDebug
+> Task :feature:chats:di:processDebugManifest
+> Task :feature:chats:domain:extractDeepLinksDebug
+> Task :feature:chats:domain:processDebugManifest
+> Task :feature:chats:presentation:extractDeepLinksDebug
+> Task :feature:chats:presentation:processDebugManifest
+> Task :feature:match:data:extractDeepLinksDebug
+> Task :feature:match:data:processDebugManifest
+> Task :feature:match:di:extractDeepLinksDebug
+> Task :feature:match:di:processDebugManifest
+> Task :feature:match:domain:extractDeepLinksDebug
+> Task :feature:match:domain:processDebugManifest
+> Task :feature:match:presentation:extractDeepLinksDebug
+> Task :feature:match:presentation:processDebugManifest
+> Task :feature:notification:data:extractDeepLinksDebug
+> Task :feature:notification:data:processDebugManifest
+> Task :feature:notification:di:extractDeepLinksDebug
+> Task :feature:notification:di:processDebugManifest
+> Task :feature:notification:domain:extractDeepLinksDebug
+> Task :feature:notification:domain:processDebugManifest
+> Task :feature:notification:presentation:extractDeepLinksDebug
+> Task :app:mergeDebugJavaResource
+> Task :feature:notification:presentation:processDebugManifest
+> Task :feature:profile:data:extractDeepLinksDebug
+> Task :feature:profile:data:processDebugManifest
+> Task :feature:profile:di:extractDeepLinksDebug
+> Task :feature:profile:di:processDebugManifest
+> Task :feature:profile:domain:extractDeepLinksDebug
+> Task :feature:profile:domain:processDebugManifest
+> Task :feature:profile:presentation:extractDeepLinksDebug
+> Task :feature:profile:presentation:processDebugManifest
+> Task :feature:splash:presentation:extractDeepLinksDebug
+> Task :app:presentation:mapDebugSourceSetPaths
+> Task :feature:splash:presentation:processDebugManifest
+> Task :app:presentation:compileDebugLibraryResources
+> Task :core:common:mapDebugSourceSetPaths
+> Task :core:common:compileDebugLibraryResources
+> Task :core:database:mapDebugSourceSetPaths
+> Task :core:database:compileDebugLibraryResources
+> Task :core:network:mapDebugSourceSetPaths
+> Task :core:network:compileDebugLibraryResources
+> Task :core:ui-kit:mapDebugSourceSetPaths
+> Task :app:mergeDebugResources
+> Task :core:ui-kit:compileDebugLibraryResources
+> Task :feature:auth:data:mapDebugSourceSetPaths
+> Task :feature:auth:data:compileDebugLibraryResources
+> Task :feature:auth:di:mapDebugSourceSetPaths
+> Task :feature:auth:di:compileDebugLibraryResources
+> Task :feature:auth:domain:mapDebugSourceSetPaths
+> Task :feature:auth:domain:compileDebugLibraryResources
+> Task :feature:auth:presentation:mapDebugSourceSetPaths
+> Task :feature:auth:presentation:compileDebugLibraryResources
+> Task :feature:chats:data:mapDebugSourceSetPaths
+> Task :feature:chats:data:compileDebugLibraryResources
+> Task :feature:chats:di:mapDebugSourceSetPaths
+> Task :feature:chats:di:compileDebugLibraryResources
+> Task :feature:chats:domain:mapDebugSourceSetPaths
+> Task :feature:chats:domain:compileDebugLibraryResources
+> Task :feature:chats:presentation:mapDebugSourceSetPaths
+> Task :feature:chats:presentation:compileDebugLibraryResources
+> Task :feature:match:data:mapDebugSourceSetPaths
+> Task :feature:match:data:compileDebugLibraryResources
+> Task :feature:match:di:mapDebugSourceSetPaths
+> Task :feature:match:di:compileDebugLibraryResources
+> Task :feature:match:domain:mapDebugSourceSetPaths
+> Task :feature:match:domain:compileDebugLibraryResources
+> Task :feature:match:presentation:mapDebugSourceSetPaths
+> Task :feature:match:presentation:compileDebugLibraryResources
+> Task :feature:notification:data:mapDebugSourceSetPaths
+> Task :app:hiltJavaCompileDebug
+> Task :feature:notification:data:compileDebugLibraryResources
+> Task :feature:notification:di:mapDebugSourceSetPaths
+> Task :feature:notification:di:compileDebugLibraryResources
+> Task :feature:notification:domain:mapDebugSourceSetPaths
+> Task :feature:notification:domain:compileDebugLibraryResources
+> Task :feature:notification:presentation:mapDebugSourceSetPaths
+> Task :feature:notification:presentation:compileDebugLibraryResources
+> Task :feature:profile:data:mapDebugSourceSetPaths
+> Task :feature:profile:data:compileDebugLibraryResources
+> Task :feature:profile:di:mapDebugSourceSetPaths
+> Task :feature:profile:di:compileDebugLibraryResources
+> Task :feature:profile:domain:mapDebugSourceSetPaths
+> Task :feature:profile:domain:compileDebugLibraryResources
+> Task :feature:profile:presentation:mapDebugSourceSetPaths
+> Task :feature:profile:presentation:compileDebugLibraryResources
+> Task :feature:splash:presentation:mapDebugSourceSetPaths
+> Task :feature:splash:presentation:compileDebugLibraryResources
+> Task :app:mergeDebugJniLibFolders
+> Task :app:presentation:mergeDebugJniLibFolders
+> Task :app:presentation:mergeDebugNativeLibs NO-SOURCE
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:processDebugManifestForPackage
+> Task :app:presentation:copyDebugJniLibsProjectOnly
+> Task :core:common:mergeDebugJniLibFolders
+> Task :core:common:mergeDebugNativeLibs NO-SOURCE
+> Task :core:database:mergeDebugJniLibFolders
+> Task :core:database:mergeDebugNativeLibs NO-SOURCE
+> Task :core:common:copyDebugJniLibsProjectOnly
+> Task :core:database:copyDebugJniLibsProjectOnly
+> Task :core:network:mergeDebugJniLibFolders
+> Task :core:network:mergeDebugNativeLibs NO-SOURCE
+> Task :core:network:copyDebugJniLibsProjectOnly
+> Task :core:ui-kit:mergeDebugJniLibFolders
+> Task :core:ui-kit:mergeDebugNativeLibs NO-SOURCE
+> Task :core:ui-kit:copyDebugJniLibsProjectOnly
+> Task :feature:auth:data:mergeDebugJniLibFolders
+> Task :feature:auth:data:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:auth:di:mergeDebugJniLibFolders
+> Task :feature:auth:data:copyDebugJniLibsProjectOnly
+> Task :feature:auth:di:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:auth:di:copyDebugJniLibsProjectOnly
+> Task :feature:auth:domain:mergeDebugJniLibFolders
+> Task :feature:auth:domain:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:auth:presentation:mergeDebugJniLibFolders
+> Task :feature:auth:presentation:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:auth:domain:copyDebugJniLibsProjectOnly
+> Task :feature:auth:presentation:copyDebugJniLibsProjectOnly
+> Task :feature:chats:data:mergeDebugJniLibFolders
+> Task :feature:chats:data:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:chats:di:mergeDebugJniLibFolders
+> Task :feature:chats:data:copyDebugJniLibsProjectOnly
+> Task :feature:chats:di:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:chats:di:copyDebugJniLibsProjectOnly
+> Task :feature:chats:domain:mergeDebugJniLibFolders
+> Task :feature:chats:domain:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:chats:presentation:mergeDebugJniLibFolders
+> Task :feature:chats:domain:copyDebugJniLibsProjectOnly
+> Task :feature:chats:presentation:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:chats:presentation:copyDebugJniLibsProjectOnly
+> Task :feature:match:data:mergeDebugJniLibFolders
+> Task :feature:match:data:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:match:di:mergeDebugJniLibFolders
+> Task :feature:match:di:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:match:data:copyDebugJniLibsProjectOnly
+> Task :feature:match:domain:mergeDebugJniLibFolders
+> Task :feature:match:di:copyDebugJniLibsProjectOnly
+> Task :feature:match:domain:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:match:domain:copyDebugJniLibsProjectOnly
+> Task :feature:match:presentation:mergeDebugJniLibFolders
+> Task :feature:match:presentation:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:match:presentation:copyDebugJniLibsProjectOnly
+> Task :feature:notification:di:mergeDebugJniLibFolders
+> Task :feature:notification:di:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:notification:data:mergeDebugJniLibFolders
+> Task :feature:notification:data:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:notification:di:copyDebugJniLibsProjectOnly
+> Task :feature:notification:data:copyDebugJniLibsProjectOnly
+> Task :feature:notification:domain:mergeDebugJniLibFolders
+> Task :feature:notification:domain:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:notification:presentation:mergeDebugJniLibFolders
+> Task :feature:notification:presentation:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:notification:presentation:copyDebugJniLibsProjectOnly
+> Task :feature:profile:data:mergeDebugJniLibFolders
+> Task :feature:profile:data:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:notification:domain:copyDebugJniLibsProjectOnly
+> Task :feature:profile:data:copyDebugJniLibsProjectOnly
+> Task :feature:profile:domain:mergeDebugJniLibFolders
+> Task :feature:profile:di:mergeDebugJniLibFolders
+> Task :feature:profile:domain:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:profile:di:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:profile:domain:copyDebugJniLibsProjectOnly
+> Task :feature:profile:presentation:mergeDebugJniLibFolders
+> Task :feature:profile:di:copyDebugJniLibsProjectOnly
+> Task :feature:profile:presentation:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:profile:presentation:copyDebugJniLibsProjectOnly
+> Task :feature:splash:presentation:mergeDebugJniLibFolders
+> Task :feature:splash:presentation:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:splash:presentation:copyDebugJniLibsProjectOnly
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:mergeDebugNativeLibs
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libdatastore_shared_counter.so. Run with --info option to learn more.
+
+> Task :app:processDebugResources
+> Task :app:transformDebugClassesWithAsm
+> Task :app:dexBuilderDebug
+> Task :app:mergeProjectDexDebug
+> Task :app:packageDebug
+> Task :app:assembleDebug
+> Task :app:createDebugApkListingFileRedirect
+
+[Incubating] Problems report is available at: file:///home/e/AndroidStudioProjects/BetafyApp/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 5m 46s
+555 actionable tasks: 555 executed
+Configuration cache entry stored.
