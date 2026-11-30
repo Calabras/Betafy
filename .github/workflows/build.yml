@@ -1,4 +1,4 @@
-```yaml
+
 name: Build
 
 on:name: Build
@@ -164,14 +164,3 @@ jobs:
           name: Betafy-${{ matrix.os }}
           path: B/app/build/outputs/apk/debug/*.apk
           if-no-files-found: warn
-```
-
-### После замены выполни в терминале:
-
-```bash
-git add .github/workflows/build.yml
-git commit -m "Fix cross-platform build"
-git push
-```
-
-**Важно:** это исправляет настройку Git checkout, но если в репозитории уже отслеживаются папки `build/`, их тоже нужно исключить из Git. И ещё: если APK-модуль называется не `app`, путь загрузки APK потребуется изменить.
