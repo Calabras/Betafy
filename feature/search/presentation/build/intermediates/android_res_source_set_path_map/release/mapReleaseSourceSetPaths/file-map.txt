@@ -1,9 +1,0 @@
-com.betafy.feature.search.presentation-pngs-0 /home/e/AndroidStudioProjects/BetafyApp/feature/search/presentation/build/generated/res/pngs/release
-com.betafy.feature.search.presentation-updated_navigation_xml-1 /home/e/AndroidStudioProjects/BetafyApp/feature/search/presentation/build/generated/updated_navigation_xml/release
-com.betafy.feature.search.presentation-mergeReleaseResources-2 /home/e/AndroidStudioProjects/BetafyApp/feature/search/presentation/build/intermediates/incremental/release/mergeReleaseResources/merged.dir
-com.betafy.feature.search.presentation-mergeReleaseResources-3 /home/e/AndroidStudioProjects/BetafyApp/feature/search/presentation/build/intermediates/incremental/release/mergeReleaseResources/stripped.dir
-com.betafy.feature.search.presentation-release-4 /home/e/AndroidStudioProjects/BetafyApp/feature/search/presentation/build/intermediates/merged_res/release/mergeReleaseResources
-com.betafy.feature.search.presentation-release-5 /home/e/AndroidStudioProjects/BetafyApp/feature/search/presentation/build/intermediates/packaged_res/release/packageReleaseResources
-com.betafy.feature.search.presentation-main-6 /home/e/AndroidStudioProjects/BetafyApp/feature/search/presentation/src/main/res
-com.betafy.feature.search.presentation-release-7 /home/e/AndroidStudioProjects/BetafyApp/feature/search/presentation/src/release/res
-gradleHome-0 /home/e/.gradle

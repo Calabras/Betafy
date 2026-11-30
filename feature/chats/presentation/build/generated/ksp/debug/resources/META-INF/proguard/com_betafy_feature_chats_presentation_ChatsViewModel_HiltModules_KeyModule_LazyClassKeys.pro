@@ -1,0 +1,1 @@
+-keep,allowobfuscation,allowshrinking class com.betafy.feature.chats.presentation.ChatsViewModel

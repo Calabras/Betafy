@@ -106,6 +106,7 @@ fun MyProfileRoute(
     onOpenReaderSettings: () -> Unit = {},
     onOpenWriterSettings: () -> Unit = {},
     onOpenFaq: () -> Unit = {},
+    onAddWork: () -> Unit = {},
     viewModel: MyProfileViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -129,7 +130,8 @@ fun MyProfileRoute(
         onOpenSettings = onOpenSettings,
         onOpenReaderSettings = onOpenReaderSettings,
         onOpenWriterSettings = onOpenWriterSettings,
-        onOpenFaq = onOpenFaq
+        onOpenFaq = onOpenFaq,
+        onAddWork = onAddWork
     )
 }
 
@@ -143,7 +145,8 @@ fun MyProfileScreen(
     onOpenSettings: () -> Unit = {},
     onOpenReaderSettings: () -> Unit = {},
     onOpenWriterSettings: () -> Unit = {},
-    onOpenFaq: () -> Unit = {}
+    onOpenFaq: () -> Unit = {},
+    onAddWork: () -> Unit = {}
 ) {
     var drawerOpen by rememberSaveable { mutableStateOf(false) }
     var createExpanded by remember { mutableStateOf(false) }
@@ -196,6 +199,7 @@ fun MyProfileScreen(
                         writer = writer,
                         showAddReader = !hasReaderProfile,
                         onCreateReader = onCreateReader,
+                        onAddWork = onAddWork,
                         modifier = Modifier.weight(1f)
                     )
 
@@ -691,6 +695,7 @@ private fun WriterProfileContent(
     writer: WriterProfileInfo,
     showAddReader: Boolean,
     onCreateReader: () -> Unit,
+    onAddWork: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val colors = MaterialTheme.colorScheme
@@ -722,6 +727,17 @@ private fun WriterProfileContent(
                 EmptyHint("Пока нет произведений")
             } else {
                 writer.works.forEach { WorkCard(it) }
+            }
+            Button(
+                onClick = onAddWork,
+                shape = CircleShape,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(BetafySizes.buttonHeightCompact + 8.dp)
+            ) {
+                Icon(Icons.Filled.Add, contentDescription = null)
+                Spacer(Modifier.width(8.dp))
+                Text("Добавить книгу")
             }
         }
         ProfileSection("Запросы на бета-чтение") {
