@@ -1,20 +1,24 @@
-
 name: Build
-
-on:name: Build
 
 on:
   pull_request:
+    branches:
+      - master
+      - main
+
   push:
-    branches: [main]
+    branches:
+      - master
+      - main
 
 concurrency:
-  group: build-${{ github.ref }}
+  group: build-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
   build:
     name: Build (${{ matrix.os }})
+
     runs-on: ${{ matrix.os }}
 
     strategy:
@@ -25,12 +29,8 @@ jobs:
           - windows-latest
           - macos-latest
 
-    defaults:
-      run:
-        shell: bash
-
     steps:
-      # Enable long paths on Windows
+      # Fix long paths on Windows before checkout
       - name: Enable long paths on Windows
         if: runner.os == 'Windows'
         shell: pwsh
@@ -43,29 +43,34 @@ jobs:
         with:
           path: B
 
-      # Setup Java 17
-      - name: Setup Java
+      # Setup Java
+      - name: Setup Java 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: '17'
 
       # Setup Gradle
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      # Grant execute permission
-      - name: Grant execute permission
+      # Build on Windows
+      - name: Build Debug APK (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        working-directory: B
+        run: .\gradlew.bat assembleDebug
+
+      # Build on Linux and macOS
+      - name: Build Debug APK (Linux / macOS)
         if: runner.os != 'Windows'
+        shell: bash
         working-directory: B
-        run: chmod +x ./gradlew
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleDebug
 
-      # Build Android application
-      - name: Build Debug APK
-        working-directory: B
-        run: ./gradlew assembleDebug
-
-      # Upload build reports
+      # Upload reports
       - name: Upload build reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -82,85 +87,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Betafy-${{ matrix.os }}
-          path: B/app/build/outputs/apk/debug/*.apk
-          if-no-files-found: warn
-  pull_request:
-  push:
-    branches: [main]
-
-concurrency:
-  group: build-${{ github.ref }}
-  cancel-in-progress: true
-
-jobs:
-  build:
-    name: Build (${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
-
-    strategy:
-      fail-fast: false
-      matrix:
-        os:
-          - ubuntu-latest
-          - windows-latest
-          - macos-latest
-
-    defaults:
-      run:
-        shell: bash
-
-    steps:
-      # Enable long paths on Windows
-      - name: Enable long paths on Windows
-        if: runner.os == 'Windows'
-        shell: pwsh
-        run: |
-          git config --global core.longpaths true
-
-      # Checkout repository
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          path: B
-
-      # Setup Java 17
-      - name: Setup Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 17
-
-      # Setup Gradle
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
-
-      # Grant execute permission
-      - name: Grant execute permission
-        if: runner.os != 'Windows'
-        working-directory: B
-        run: chmod +x ./gradlew
-
-      # Build Android application
-      - name: Build Debug APK
-        working-directory: B
-        run: ./gradlew assembleDebug
-
-      # Upload build reports
-      - name: Upload build reports
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: reports-${{ matrix.os }}
-          path: |
-            B/**/build/reports/
-            B/**/build/test-results/
-          if-no-files-found: ignore
-
-      # Upload APK
-      - name: Upload APK
-        if: success()
-        uses: actions/upload-artifact@v4
-        with:
-          name: Betafy-${{ matrix.os }}
-          path: B/app/build/outputs/apk/debug/*.apk
+          path: B/**/build/outputs/apk/debug/*.apk
           if-no-files-found: warn
