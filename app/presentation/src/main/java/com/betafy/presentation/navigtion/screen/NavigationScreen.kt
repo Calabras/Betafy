@@ -28,6 +28,8 @@ import com.betafy.presentation.navigation.model.NavigationBottomModel
 @Composable
 fun NavigationScreen(
     profileContent: @Composable () -> Unit,
+    searchContent: @Composable ((Boolean, String) -> Unit, () -> Unit) -> Unit,
+    publicProfileContent: @Composable (Boolean, String, () -> Unit, () -> Unit) -> Unit,
     userName: String = "",
     chatsUnread: Int = 0,
     bell: (@Composable (NavigationBottomModel, (String) -> Unit) -> Unit)? = null,
@@ -39,6 +41,14 @@ fun NavigationScreen(
     val currentRoute = backStackEntry?.destination?.route
     val currentItem = NavigationBottomModel.getNavItems()
         .firstOrNull { it.route == currentRoute } ?: NavigationBottomModel.Search
+    val showTabs = currentRoute == null || NavigationBottomModel.getNavItems().any { it.route == currentRoute }
+    val openProfileTab: () -> Unit = {
+        navController.navigate(NavigationBottomModel.Profile.route) {
+            popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+            launchSingleTop = true
+            restoreState = true
+        }
+    }
     var chatMatchId by remember { mutableStateOf<String?>(null) }
     var chatToken by remember { mutableStateOf(0) }
 
@@ -46,7 +56,7 @@ fun NavigationScreen(
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         bottomBar = {
-            if (!keyboardOpen) AppBottomBar(navController, chatsUnread)
+            if (showTabs && !keyboardOpen) AppBottomBar(navController, chatsUnread)
         }
     ) { innerPadding ->
         Column(
@@ -54,7 +64,7 @@ fun NavigationScreen(
                 .fillMaxSize()
                 .padding(innerPadding)
         ) {
-            ScreenHeader(
+            if (showTabs) ScreenHeader(
                 item = currentItem,
                 userName = userName,
                 bell = bell?.let { slot ->
@@ -79,7 +89,22 @@ fun NavigationScreen(
                 startDestination = NavigationBottomModel.Search.route,
                 modifier = Modifier.weight(1f)
             ) {
-                composable(NavigationBottomModel.Search.route) { PlaceholderScreen("Поиск") }
+                composable(NavigationBottomModel.Search.route) {
+                    searchContent({ reader, uid ->
+                        val role = if (reader) "reader" else "writer"
+                        navController.navigate("search/$role/${android.net.Uri.encode(uid)}")
+                    }, openProfileTab)
+                }
+                listOf("reader", "writer").forEach { role ->
+                    composable("search/$role/{uid}") { entry ->
+                        publicProfileContent(
+                            role == "reader",
+                            entry.arguments?.getString("uid").orEmpty(),
+                            { navController.popBackStack() },
+                            openProfileTab
+                        )
+                    }
+                }
                 composable(NavigationBottomModel.Match.route) { matchContent() }
                 composable(NavigationBottomModel.Chats.route) { chatsContent(chatMatchId, chatToken) }
                 composable(NavigationBottomModel.Profile.route) { profileContent() }

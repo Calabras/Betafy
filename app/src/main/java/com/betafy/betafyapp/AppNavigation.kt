@@ -29,6 +29,10 @@ import com.betafy.feature.profile.presentation.ProfileRoutes
 import com.betafy.feature.profile.presentation.WorkRoutes
 import com.betafy.feature.profile.presentation.addWork.AddWorkRoute
 import com.betafy.feature.profile.presentation.profileEdit.ProfileEditRoute
+import com.betafy.feature.search.presentation.SearchScreen
+import com.betafy.feature.search.presentation.SearchViewModel
+import com.betafy.feature.search.presentation.PublicProfileScreen
+import com.betafy.feature.search.domain.SearchRole
 import com.betafy.feature.splash.presentation.SplashScreen
 import com.betafy.presentation.navigation.screen.NavigationScreen
 import com.betafy.presentation.navigation.screen.colors
@@ -168,7 +172,15 @@ fun AppNavigation() {
                 }
             }
 
+            val search: SearchViewModel = hiltViewModel()
+            val uid = session.currentUserId().orEmpty()
             NavigationScreen(
+                searchContent = { open, profile ->
+                    SearchScreen(search, uid, { open(it.role == SearchRole.READER, it.uid) }, profile)
+                },
+                publicProfileContent = { reader, profileUid, back, profile ->
+                    PublicProfileScreen(search, if (reader) SearchRole.READER else SearchRole.AUTHOR, profileUid, uid, back, profile)
+                },
                 userName = userName,
                 chatsUnread = chatState.unread,
                 profileContent = {

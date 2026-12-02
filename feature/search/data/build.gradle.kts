@@ -19,6 +19,7 @@ android {
 }
 
 dependencies {
+    implementation(libs.kotlinx.coroutines.play.services)
     implementation("com.google.firebase:firebase-database")
     implementation(platform("com.google.firebase:firebase-bom:35.0.0"))
     implementation(project(":feature:search:domain"))

@@ -1,10 +1,10 @@
-package com.betafy.feature.profile.presentation.profileEdit
+package com.betafy.betafyapp.core.uikit.components
 
-import com.betafy.feature.profile.domain.model.Genre
+data class GenreOption(val id: String, val name: String)
 
 internal data class GenreGroup(
     val title: String,
-    val genres: List<Genre>
+    val genres: List<GenreOption>
 )
 
 internal object GenreTaxonomy {
@@ -113,7 +113,7 @@ internal object GenreTaxonomy {
         .withIndex()
         .associate { norm(it.value) to it.index }
 
-    fun group(genres: List<Genre>): List<GenreGroup> {
+    fun group(genres: List<GenreOption>): List<GenreGroup> {
         val byTitle = genres.groupBy { titleByName[norm(it.name)] ?: OTHER }
         val titles = groups.map { it.first } + OTHER
         return titles.mapNotNull { title ->

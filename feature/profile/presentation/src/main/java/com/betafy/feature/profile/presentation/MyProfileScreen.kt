@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -65,10 +64,8 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntSize
@@ -81,6 +78,12 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.betafy.betafyapp.core.uikit.components.InfoRow
+import com.betafy.betafyapp.core.uikit.components.LetterAvatar
+import com.betafy.betafyapp.core.uikit.components.ProfileHero
+import com.betafy.betafyapp.core.uikit.components.ProfileSection
+import com.betafy.betafyapp.core.uikit.components.TagChip
+import com.betafy.betafyapp.core.uikit.components.TagRow
 import com.betafy.betafyapp.core.uikit.theme.BetafySizes
 import com.betafy.betafyapp.core.uikit.theme.BetafySpacing
 import com.betafy.betafyapp.core.uikit.theme.brandColors
@@ -833,82 +836,6 @@ private fun ProfileScroll(modifier: Modifier, content: @Composable ColumnScope.(
 }
 
 @Composable
-private fun ProfileHero(
-    initial: String,
-    name: String,
-    subtitle: String,
-    container: Color,
-    onContainer: Color,
-    avatar: Color,
-    badge: String?
-) {
-    val success = MaterialTheme.extendedColors.success
-    Surface(
-        modifier = Modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.extraLarge,
-        color = container,
-        contentColor = onContainer
-    ) {
-        Box {
-            Box(
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .offset(x = 40.dp, y = (-40).dp)
-                    .size(150.dp)
-                    .background(onContainer.copy(alpha = 0.08f), CircleShape)
-            )
-            Box(
-                modifier = Modifier
-                    .align(Alignment.BottomStart)
-                    .offset(x = (-30).dp, y = 30.dp)
-                    .size(96.dp)
-                    .background(onContainer.copy(alpha = 0.06f), CircleShape)
-            )
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(BetafySpacing.lg),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(BetafySpacing.xs)
-            ) {
-                LetterAvatar(
-                    letter = initial,
-                    color = avatar,
-                    size = 96.dp,
-                    style = MaterialTheme.typography.headlineMedium
-                )
-                Text(
-                    text = name,
-                    style = MaterialTheme.typography.headlineSmall,
-                    textAlign = TextAlign.Center
-                )
-                Text(
-                    text = subtitle,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = onContainer.copy(alpha = 0.8f),
-                    textAlign = TextAlign.Center
-                )
-                if (badge != null) {
-                    TagChip(badge, success.colorContainer, success.onColorContainer)
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun LetterAvatar(letter: String, color: Color, size: Dp, style: TextStyle) {
-    Box(
-        modifier = Modifier
-            .size(size)
-            .background(color, CircleShape),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(text = letter, style = style, color = MaterialTheme.brandColors.night)
-    }
-}
-
-@Composable
 private fun StatRow(stats: List<Pair<String, String>>) {
     val colors = MaterialTheme.colorScheme
     Row(
@@ -939,71 +866,6 @@ private fun StatRow(stats: List<Pair<String, String>>) {
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun ProfileSection(title: String, content: @Composable ColumnScope.() -> Unit) {
-    val colors = MaterialTheme.colorScheme
-    Surface(
-        modifier = Modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.large,
-        color = colors.surfaceContainerLow,
-        border = BorderStroke(BetafySizes.borderThin, colors.outlineVariant)
-    ) {
-        Column(
-            modifier = Modifier.padding(BetafySpacing.md),
-            verticalArrangement = Arrangement.spacedBy(BetafySpacing.sm)
-        ) {
-            Text(
-                text = title.uppercase(),
-                style = MaterialTheme.typography.labelMedium,
-                color = colors.onSurfaceVariant
-            )
-            content()
-        }
-    }
-}
-
-@Composable
-private fun InfoRow(label: String, value: String) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-        Text(
-            text = value,
-            style = MaterialTheme.typography.bodyLarge,
-            fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onSurface
-        )
-    }
-}
-
-@Composable
-private fun TagChip(text: String, container: Color, content: Color) {
-    Surface(shape = CircleShape, color = container, contentColor = content) {
-        Text(
-            text = text,
-            style = MaterialTheme.typography.labelLarge,
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
-        )
-    }
-}
-
-@Composable
-private fun TagRow(items: List<String>, container: Color, content: Color) {
-    FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(BetafySpacing.xs),
-        verticalArrangement = Arrangement.spacedBy(BetafySpacing.xs)
-    ) {
-        items.forEach { TagChip(it, container, content) }
     }
 }
 

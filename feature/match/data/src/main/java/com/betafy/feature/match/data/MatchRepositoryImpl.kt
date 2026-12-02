@@ -15,10 +15,10 @@ class MatchRepositoryImpl(
 
     override suspend fun loadCatalog(): Result<MatchCatalog> = resultOf {
         supervisorScope {
-            val beta = async { remote.read(BETA_READERS) }
-            val appReaders = async { readOptional(APP_READERS) }
-            val readerGenres = async { remote.read(READER_GENRES) }
-            val readerFeedback = async { remote.read(READER_FEEDBACK) }
+            val beta = async { readIfAllowed(BETA_READERS) }
+            val appReaders = async { readIfAllowed(APP_READERS) }
+            val readerGenres = async { readOptional(READER_GENRES) }
+            val readerFeedback = async { readOptional(READER_FEEDBACK) }
             val works = async { remote.read(WORKS) }
             val workGenres = async { remote.read(WORK_GENRES) }
             val requests = async { remote.read(REQUESTS) }
@@ -28,13 +28,16 @@ class MatchRepositoryImpl(
             val legacyUsers = async { readOptional(LEGACY_USERS) }
             val genres = async { readOptional(GENRES) }
             val feedbackTypes = async { readOptional(FEEDBACK_TYPES) }
-            val required = listOf(beta, readerGenres, readerFeedback, works, workGenres, requests, requestFeedback, matches)
+            val required = listOf(works, workGenres, requests, requestFeedback, matches)
             val loaded = required.map { runCatching { it.await() } }
             val failure = loaded.firstOrNull { it.isFailure }?.exceptionOrNull()
             if (failure != null) throw failure
+            val currentReaders = appReaders.await()
+            val legacyReaders = beta.await()
+            check(currentReaders != null || legacyReaders != null) { "Permission denied: reader profiles" }
             MatchSnapshotParser.parse(
-                betaReaders = beta.await(),
-                appReaders = appReaders.await(),
+                betaReaders = legacyReaders.orEmpty(),
+                appReaders = currentReaders.orEmpty(),
                 readerGenres = readerGenres.await(),
                 readerFeedback = readerFeedback.await(),
                 works = works.await(),
@@ -49,7 +52,9 @@ class MatchRepositoryImpl(
         }
     }
 
-    private suspend fun readOptional(node: String): Map<String, Any?> {
+    private suspend fun readOptional(node: String): Map<String, Any?> = readIfAllowed(node).orEmpty()
+
+    private suspend fun readIfAllowed(node: String): Map<String, Any?>? {
         return try {
             remote.read(node)
         } catch (error: CancellationException) {
@@ -60,7 +65,7 @@ class MatchRepositoryImpl(
             if (text.contains("Permission denied", ignoreCase = true) ||
                 text.contains("PERMISSION_DENIED", ignoreCase = true)
             ) {
-                emptyMap()
+                null
             } else {
                 throw error
             }

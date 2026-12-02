@@ -59,7 +59,7 @@ object MatchSnapshotParser {
             val raw = value.asRecord() ?: return@mapNotNull null
             RequestCard(
                 id = id,
-                workId = raw["work_id"]?.toString().orEmpty(),
+                workId = (raw["work_id"] ?: raw["workId"])?.toString().orEmpty(),
                 cooperationType = raw["cooperation_type"]?.toString().orEmpty(),
                 status = raw["status"]?.toString().orEmpty(),
                 deadline = raw["deadline"]?.toString().orEmpty(),
@@ -70,11 +70,11 @@ object MatchSnapshotParser {
             val raw = value.asRecord() ?: return@mapNotNull null
             StoredMatch(
                 id = id,
-                requestId = raw["request_id"]?.toString().orEmpty(),
-                readerId = raw["reader_id"]?.toString().orEmpty(),
+                requestId = (raw["request_id"] ?: raw["requestId"])?.toString().orEmpty(),
+                readerId = (raw["reader_id"] ?: raw["readerId"])?.toString().orEmpty(),
                 status = raw["status"]?.toString().orEmpty(),
-                initiatorId = raw["initiator_id"]?.toString().orEmpty(),
-                createdAt = raw["created_at"].asLong()
+                initiatorId = (raw["initiator_id"] ?: raw["initiatorId"])?.toString().orEmpty(),
+                createdAt = (raw["created_at"] ?: raw["createdAt"]).asLong()
             )
         }
         return MatchCatalog(
