@@ -32,6 +32,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
@@ -230,6 +231,7 @@ private fun SwipeCard(
 @Composable
 private fun ReaderCardBody(line: MatchLine) {
     val name = line.counterpart.ifBlank { "Пользователь" }
+    var detailsExpanded by remember(line.key) { mutableStateOf(false) }
     Column(
         modifier = Modifier.verticalScroll(rememberScrollState()).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
@@ -277,19 +279,34 @@ private fun ReaderCardBody(line: MatchLine) {
                 LinearProgressIndicator(
                     progress = { (factor.percent ?: 0) / 100f },
                     modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)),
-                    color = SharedGreen,
+                    color = when (factor.label) {
+                        "Жанры" -> Color(0xFF336A28)
+                        "Объём" -> Color(0xFF7753A6)
+                        "Обратная связь" -> Color(0xFFB05B1D)
+                        "Условия" -> Color(0xFF167D8B)
+                        else -> SharedGreen
+                    },
                     trackColor = MaterialTheme.colorScheme.surfaceVariant
                 )
             }
         }
-        if (!line.writerSide && line.requestDescription.isNotBlank()) {
-            Text("Что нужно проверить", style = MaterialTheme.typography.titleSmall)
-            Text(line.requestDescription, style = MaterialTheme.typography.bodyMedium)
-        }
-        if (line.traits.any { it.shared }) {
-            Text("Общие черты", style = MaterialTheme.typography.titleSmall)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                line.traits.filter { it.shared }.forEach { TraitChip(it) }
+        val hasDescription = !line.writerSide && line.requestDescription.isNotBlank()
+        val sharedTraits = line.traits.filter { it.shared }
+        if (hasDescription || sharedTraits.isNotEmpty()) {
+            TextButton(onClick = { detailsExpanded = !detailsExpanded }) {
+                Text(if (detailsExpanded) "Скрыть подробности ▲" else "Показать подробности ▼")
+            }
+            if (detailsExpanded) {
+                if (hasDescription) {
+                    Text("Что нужно проверить", style = MaterialTheme.typography.titleSmall)
+                    Text(line.requestDescription, style = MaterialTheme.typography.bodyMedium)
+                }
+                if (sharedTraits.isNotEmpty()) {
+                    Text("Общие черты", style = MaterialTheme.typography.titleSmall)
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        sharedTraits.forEach { TraitChip(it) }
+                    }
+                }
             }
         }
     }
