@@ -52,6 +52,28 @@ class MatchRulesTest {
     }
 
     @Test
+    fun breakdownUsesSameFactorsForBothMatchingDirections() {
+        val catalog = miniCatalog()
+        val writer = MatchBoardBuilder.build(catalog, "anna", TODAY).writerLines.first { it.readerId == "boris" }
+        val reader = MatchBoardBuilder.build(catalog, "boris", TODAY).readerLines.single()
+        assertEquals(writer.factors, reader.factors)
+        assertEquals(listOf(50, 70, 50, 50), writer.factors.map { it.percent })
+        assertEquals(52, writer.score)
+        assertEquals("Борис", writer.counterpart)
+        assertEquals("Анна", writer.selfName)
+        assertEquals("Борис", reader.selfName)
+        assertEquals("Северный свет · Фэнтези, Детектив · 40000 слов", reader.bookSummary)
+    }
+
+    @Test
+    fun missingFactorIsNotReportedAsZeroPercent() {
+        val work = WorkCard("w", "writer", "Текст", 0, "Русский", emptyList())
+        val request = RequestCard("r", "w", "бесплатно", "Открыт", "", emptyList())
+        val reader = reader("r1", "", "Русский", 0, true, "бесплатно", emptyList(), emptyList())
+        assertEquals(listOf(null, null, null, 100), MatchRules.breakdown(work, request, reader).map { it.percent })
+    }
+
+    @Test
     fun miniDatabasePairs() {
         val catalog = miniCatalog()
         assertEquals(listOf("Ира" to 100, "Борис" to 52), pairs(catalog, "anna"))

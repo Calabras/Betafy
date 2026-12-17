@@ -70,6 +70,8 @@ data class MatchCatalog(
     val feedbackNames: Map<String, String>
 )
 
+data class MatchFactor(val label: String, val percent: Int?)
+
 data class MatchLine(
     val requestId: String,
     val readerId: String,
@@ -84,7 +86,10 @@ data class MatchLine(
     val wordCount: Int = 0,
     val traits: List<MatchTrait> = emptyList(),
     val counterpartId: String = "",
-    val requestDescription: String = ""
+    val requestDescription: String = "",
+    val selfName: String = "",
+    val bookSummary: String = "",
+    val factors: List<MatchFactor> = emptyList()
 ) {
     val key: String = "$requestId|$readerId"
 }

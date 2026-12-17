@@ -1,5 +1,6 @@
 package com.betafy.feature.match.domain
 
+import com.betafy.feature.match.domain.model.MatchFactor
 import com.betafy.feature.match.domain.model.ReaderCard
 import com.betafy.feature.match.domain.model.RequestCard
 import com.betafy.feature.match.domain.model.StoredMatch
@@ -17,6 +18,18 @@ object MatchRules {
     ): Int? {
         val raw = rawPercent(work, request, reader, matches, today, now) ?: return null
         return round(raw).toInt().coerceIn(0, 100)
+    }
+
+    fun breakdown(work: WorkCard, request: RequestCard, reader: ReaderCard): List<MatchFactor> {
+        fun factor(label: String, value: Factor) = MatchFactor(
+            label, (value as? Factor.Value)?.let { round(it.score * 100).toInt() }
+        )
+        return listOf(
+            factor("Жанры", coverage(work.genreIds, reader.genreIds)),
+            factor("Объём", volumeFactor(work.wordCount, reader.maxWordCount)),
+            factor("Обратная связь", coverage(request.feedbackTypeIds, reader.feedbackTypeIds)),
+            factor("Условия", cooperationFactor(request.cooperationType, reader.cooperationType))
+        )
     }
 
     fun isOpen(request: RequestCard, today: String): Boolean {

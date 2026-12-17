@@ -18,8 +18,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -41,6 +44,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -163,7 +167,7 @@ private fun MatchSeek(
                         Text("Пропустить")
                     }
                     Button(onClick = { onApprove(line) }, enabled = state.pendingKey == null) {
-                        Text(if (writerSide) "Пригласить" else "Откликнуться")
+                        Text(if (writerSide) "Отправить приглашение" else "Откликнуться")
                     }
                 }
             }
@@ -224,38 +228,70 @@ private fun SwipeCard(
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ReaderCardBody(line: MatchLine) {
-    val name = listOf(line.firstName, line.lastName)
-        .filter { it.isNotBlank() }
-        .joinToString(" ")
-        .ifBlank { line.counterpart }
+    val name = line.counterpart.ifBlank { "Пользователь" }
     Column(
         modifier = Modifier.verticalScroll(rememberScrollState()).padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+        verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        Text(
-            text = "${line.score}%",
-            style = MaterialTheme.typography.labelLarge,
-            color = SharedGreen,
-            fontWeight = FontWeight.Bold
-        )
-        Text(text = if (line.writerSide) name else line.title, style = MaterialTheme.typography.headlineSmall)
-        if (!line.writerSide) {
-            Text(name, style = MaterialTheme.typography.titleMedium)
-            Text(line.caption, style = MaterialTheme.typography.bodyMedium)
-            if (line.requestDescription.isNotBlank()) {
-                Text("Что нужно проверить", style = MaterialTheme.typography.titleSmall)
-                Text(line.requestDescription, style = MaterialTheme.typography.bodyMedium)
+        Column(
+            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp))
+                .background(Color(0xFFE9DDFB)).padding(18.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
+                MatchAvatar(name, Color(0xFF00543A))
+                Box(contentAlignment = Alignment.Center, modifier = Modifier.size(80.dp)) {
+                    CircularProgressIndicator(
+                        progress = { line.score.coerceIn(0, 100) / 100f },
+                        modifier = Modifier.fillMaxSize(),
+                        color = Color(0xFF00543A),
+                        strokeWidth = 5.dp,
+                        trackColor = Color.White
+                    )
+                    Text("${line.score}%", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                }
+                MatchAvatar(line.selfName, Color(0xFFB79AE8))
+            }
+            Text("$name и ${line.selfName}", style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+            Text(
+                if (line.writerSide) "Подойдёт для вашей книги «${line.title}»" else line.bookSummary,
+                style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center
+            )
+        }
+        line.factors.forEach { factor ->
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    Text(factor.label, style = MaterialTheme.typography.labelLarge)
+                    Text(factor.percent?.let { "$it%" } ?: "Нет данных", style = MaterialTheme.typography.labelLarge)
+                }
+                LinearProgressIndicator(
+                    progress = { (factor.percent ?: 0) / 100f },
+                    modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)),
+                    color = SharedGreen,
+                    trackColor = MaterialTheme.colorScheme.surfaceVariant
+                )
             }
         }
-        if (line.traits.isNotEmpty()) {
-            Spacer(Modifier.height(4.dp))
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                line.traits.forEach { trait -> TraitChip(trait) }
+        if (!line.writerSide && line.requestDescription.isNotBlank()) {
+            Text("Что нужно проверить", style = MaterialTheme.typography.titleSmall)
+            Text(line.requestDescription, style = MaterialTheme.typography.bodyMedium)
+        }
+        if (line.traits.any { it.shared }) {
+            Text("Общие черты", style = MaterialTheme.typography.titleSmall)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                line.traits.filter { it.shared }.forEach { TraitChip(it) }
             }
         }
+    }
+}
+
+@Composable
+private fun MatchAvatar(name: String, color: Color) {
+    Box(modifier = Modifier.size(52.dp).clip(CircleShape).background(color), contentAlignment = Alignment.Center) {
+        Text(name.trim().firstOrNull()?.uppercase() ?: "?", color = Color.White,
+            style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
     }
 }
 

@@ -63,13 +63,20 @@ object MatchBoardBuilder {
             score = score,
             caption = caption(catalog, work, request),
             requestDescription = request.description.trim(),
+            selfName = catalog.people[if (writerSide) work.writerId else reader.userId]?.let { self ->
+                listOf(self.firstName, self.lastName).filter { it.isNotBlank() }.joinToString(" ")
+                    .ifBlank { self.username }
+            }?.ifBlank { null } ?: catalog.names[if (writerSide) work.writerId else reader.userId].orEmpty().ifBlank { "Вы" },
+            bookSummary = listOf(work.title, work.genreIds.map { catalog.genreNames[it] ?: it }.joinToString(", "),
+                if (work.wordCount > 0) "${work.wordCount} слов" else "").filter { it.isNotBlank() }.joinToString(" · "),
+            factors = MatchRules.breakdown(work, request, reader),
             writerSide = writerSide,
             counterpartId = counterpartId,
             username = username,
             firstName = firstName,
             lastName = lastName,
             wordCount = work.wordCount,
-            traits = if (writerSide) traits(catalog, work, request, reader) else emptyList()
+            traits = traits(catalog, work, request, reader)
         )
     }
 
